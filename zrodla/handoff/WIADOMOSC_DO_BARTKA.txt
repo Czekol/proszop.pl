@@ -1,0 +1,3 @@
+Cześć Bartek! Rozbudowaliśmy projekt zgodnie z Twoimi wytycznymi pod SEO. Główna zachowała swój wygląd, a doszły osobne podstrony Warszawy i Piaseczna, FAQ, cennik z wyceną indywidualną i uporządkowany blog. W paczce V3 SEO masz pliki, wszystkie zdjęcia, mapę przekierowań i instrukcję wdrożenia. Formularz ma kierować zapytania na info@proszop.pl — konfiguracja i test odbioru po Twojej stronie na LH. Przed przełączeniem domeny przejrzyj proszę listę braków i mapę starych adresów, żeby zachować dotychczasowe treści i blog. Gdy będziesz się logował do LH, skontaktuj się ze mną po kod.
+
+Podgląd: https://proszop-projekt-2026.astute-ibex-9645.chatgpt.site

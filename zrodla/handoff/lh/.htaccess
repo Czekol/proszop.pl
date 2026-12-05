@@ -1,0 +1,80 @@
+# >>> BLOKADA INDEKSOWANIA (tymczasowa): usun ten blok przy starcie strony <<<
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, follow"
+</IfModule>
+# <<< KONIEC BLOKADY INDEKSOWANIA <<<
+
+# ProSzop V3 — Apache/mod_rewrite. Merge after backing up existing config.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+# Match browser requests, not internal directory-index subrequests.
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^index\.html$ / [R=301,L,NE]
+RewriteRule ^blog\.html$ /blog/ [R=301,L,NE]
+RewriteRule ^wykladziny\-vlm\.html$ /pranie-wykladzin-warszawa/ [R=301,L,NE]
+RewriteRule ^premium\.html$ /pranie-wykladzin-warszawa/#premium [R=301,L,NE]
+RewriteRule ^dezynfekcja\-alergeny\.html$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^blog\-vlm\-biuro\-hotel\.html$ /blog/jak-zaplanowac-czyszczenie-vlm/ [R=301,L,NE]
+RewriteRule ^blog\-vlm\-czy\-ekstrakcja\.html$ /blog/vlm-czy-ekstrakcja/ [R=301,L,NE]
+RewriteRule ^blog\-ozonowanie\-alergeny\.html$ /blog/ozonowanie-zamglawianie-alergeny/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin/?$ /pranie-wykladzin-warszawa/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin/pranie\-dywanow\-i\-wykladzin\-biurowych/?$ /pranie-wykladzin-warszawa/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin/pranie\-dywanow\-i\-wykladzin\-biurowych/profesjonalne\-czyszczenie\-wykladzin\-biurowych\-vlm\-w\-warszawie\-i\-okolicach/?$ /pranie-wykladzin-warszawa/ [R=301,L,NE]
+RewriteRule ^maszynowe\-doczyszczanie\-posadzek\-i\-fug/?$ /doczyszczanie-posadzek-warszawa/ [R=301,L,NE]
+RewriteRule ^ozonowanie\-i\-likwidacja\-alergenow/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^galeria/?$ /o-nas/#realizacje [R=301,L,NE]
+RewriteRule ^wspolpracujemy/?$ /o-nas/ [R=301,L,NE]
+RewriteRule ^zaplecze\-sprzetowe/?$ /pranie-wykladzin-warszawa/#premium [R=301,L,NE]
+RewriteRule ^metody\-czyszczenia/?$ /blog/vlm-czy-ekstrakcja/ [R=301,L,NE]
+RewriteRule ^jak\-samodzielnie\-odplamic\-tapicerke/?$ /blog/ [R=301,L,NE]
+RewriteRule ^jak\-czesto\-trzeba\-prac\-tapicerke\-meblowa/?$ /blog/ [R=301,L,NE]
+RewriteRule ^jak\-usunac\-nieprzyjemny\-zapach\-z\-dywanu\-lub\-kanapy/?$ /blog/ [R=301,L,NE]
+RewriteRule ^proszop\-pl\-pranie\-tapicerki\-piaseczno\-lesznowola\-okolice/?$ /pranie-tapicerki/ [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-piaseczno\-lesznowola\-okolice/?$ /pranie-tapicerki/ [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-mebli\-biurowych/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-meblowej\-piaseczno/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-meblowej\-nadarzyn/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-meblowej\-tarczyn/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-meblowej\-gora\-kalwaria/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-meblowej\-konstancin\-jeziorna/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^czyszczenie\-tapicerki\-meblowej\-lesznowola/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-kanap\-piaseczno/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-kanap\-warszawa/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-tapicerki\-samochodowej\-piaseczno/?$ /pranie-tapicerki/ [R=301,L,NE]
+RewriteRule ^pranie\-i\-czyszczenie\-materacy/?$ /pranie-tapicerki/#materace [R=301,L,NE]
+RewriteRule ^odplamianie\-i\-usuwanie\-moczu/?$ /pranie-tapicerki/#tapicerka [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin\-piaseczno/?$ /pranie-wykladzin-piaseczno/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin\-nadarzyn/?$ /pranie-wykladzin-piaseczno/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin\-tarczyn/?$ /pranie-wykladzin-piaseczno/ [R=301,L,NE]
+RewriteRule ^pranie\-dywanow\-i\-wykladzin\-gora\-kalwaria/?$ /pranie-wykladzin-piaseczno/ [R=301,L,NE]
+RewriteRule ^pranie\-wykladzin\-konstancin\-jeziorna/?$ /pranie-wykladzin-piaseczno/ [R=301,L,NE]
+RewriteRule ^czyszczenie\-posadzek\-piaseczno/?$ /doczyszczanie-posadzek-piaseczno/ [R=301,L,NE]
+RewriteRule ^czyszczenie\-posadzek\-nadarzyn/?$ /doczyszczanie-posadzek-piaseczno/ [R=301,L,NE]
+RewriteRule ^czyszczenie\-posadzek\-tarczyn/?$ /doczyszczanie-posadzek-piaseczno/ [R=301,L,NE]
+RewriteRule ^czyszczenie\-posadzek\-konstancin\-jeziorna/?$ /doczyszczanie-posadzek-piaseczno/ [R=301,L,NE]
+RewriteRule ^czyszczenie\-posadzek\-warszawa\-ursynow/?$ /doczyszczanie-posadzek-warszawa/ [R=301,L,NE]
+RewriteRule ^neutralizacja\-niechcianych\-zapachow/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^zamglawianie/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^uslugi\-ddd\-dezynfekcja\-dezynsekcja\-dozodoracja/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^ozonowanie\-piaseczno/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^ozonowanie\-nadarzyn/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^ozonowanie\-tarczyn/?$ /#ozonowanie [R=301,L,NE]
+RewriteRule ^ozonowanie\-gora\-kalwaria/?$ /#ozonowanie [R=301,L,NE]
+# --- Techniczne adresy starego WordPressa ---
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)s=
+RewriteRule ^$ /? [R=301,L]
+RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^feed/?$ /blog/ [R=301,L]
+RewriteRule ^comments/feed/?$ - [G,L]
+RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]
+RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]
+# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.
+# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.
+<IfModule mod_headers.c>
+  <FilesMatch "^(site-config\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

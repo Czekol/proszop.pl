@@ -1,0 +1,52 @@
+stary_adres,nowy_adres,status,uwagi
+/index.html,/,301,Stary adres projektu
+/blog.html,/blog/,301,Stary adres projektu
+/wykladziny-vlm.html,/pranie-wykladzin-warszawa/,301,Treść VLM przeniesiona do usługi
+/premium.html,/pranie-wykladzin-warszawa/#premium,301,Premium w usłudze i na stronie głównej
+/dezynfekcja-alergeny.html,/#ozonowanie,301,Krótka oferta na stronie głównej
+/blog-vlm-biuro-hotel.html,/blog/jak-zaplanowac-czyszczenie-vlm/,301,Zachowana treść artykułu
+/blog-vlm-czy-ekstrakcja.html,/blog/vlm-czy-ekstrakcja/,301,Zachowana treść artykułu
+/blog-ozonowanie-alergeny.html,/blog/ozonowanie-zamglawianie-alergeny/,301,Zachowana treść artykułu
+/pranie-dywanow-i-wykladzin/,/pranie-wykladzin-warszawa/,301,Zweryfikowana stara strona: głównie wykładziny obiektowe; zatwierdzić mapowanie
+/pranie-dywanow-i-wykladzin/pranie-dywanow-i-wykladzin-biurowych/,/pranie-wykladzin-warszawa/,301,Zweryfikowany stary adres
+/pranie-dywanow-i-wykladzin/pranie-dywanow-i-wykladzin-biurowych/profesjonalne-czyszczenie-wykladzin-biurowych-vlm-w-warszawie-i-okolicach/,/pranie-wykladzin-warszawa/,301,Zweryfikowany stary adres VLM
+/maszynowe-doczyszczanie-posadzek-i-fug/,/doczyszczanie-posadzek-warszawa/,301,Zweryfikowany stary adres; potwierdzić docelowy obszar
+/ozonowanie-i-likwidacja-alergenow/,/#ozonowanie,301,Zakres przeniesiony zgodnie z wytycznymi
+/galeria/,/o-nas/#realizacje,301,Stary adres WordPressa: pelna galeria jest na stronie O nas
+/wspolpracujemy/,/o-nas/,301,Stary adres WordPressa: brak odpowiednika (lista partnerow)
+/zaplecze-sprzetowe/,/pranie-wykladzin-warszawa/#premium,301,Stary adres WordPressa: maszyny MI 39-23 opisane w sekcji premium
+/metody-czyszczenia/,/blog/vlm-czy-ekstrakcja/,301,Stary adres WordPressa: tresc o kapsulkowaniu i VLM odpowiada poradnikowi o doborze metody
+/jak-samodzielnie-odplamic-tapicerke/,/blog/,301,Stary adres WordPressa: wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul
+/jak-czesto-trzeba-prac-tapicerke-meblowa/,/blog/,301,Stary adres WordPressa: wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul
+/jak-usunac-nieprzyjemny-zapach-z-dywanu-lub-kanapy/,/blog/,301,Stary adres WordPressa: wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul
+/proszop-pl-pranie-tapicerki-piaseczno-lesznowola-okolice/,/pranie-tapicerki/,301,"Stary adres WordPressa: Piaseczno, Lesznowola i okolice: strona prania tapicerki w Piasecznie"
+/pranie-tapicerki-piaseczno-lesznowola-okolice/,/pranie-tapicerki/,301,Stary adres WordPressa: duplikat poprzedniej strony
+/pranie-tapicerki-mebli-biurowych/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: brak osobnej strony mebli biurowych
+/pranie-tapicerki-meblowej-piaseczno/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna
+/pranie-tapicerki-meblowej-nadarzyn/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-tapicerki-meblowej-tarczyn/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-tapicerki-meblowej-gora-kalwaria/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-tapicerki-meblowej-konstancin-jeziorna/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/czyszczenie-tapicerki-meblowej-lesznowola/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; Lesznowola obok Piaseczna
+/pranie-kanap-piaseczno/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna (kanapy)
+/pranie-kanap-warszawa/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: kanapy; oferta tapicerki jest w Piasecznie
+/pranie-tapicerki-samochodowej-piaseczno/,/pranie-tapicerki/,301,Stary adres WordPressa: nowa wersja nie oferuje tapicerki samochodowej
+/pranie-i-czyszczenie-materacy/,/pranie-tapicerki/#materace,301,Stary adres WordPressa: sekcja materace
+/odplamianie-i-usuwanie-moczu/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: brak osobnej strony
+/pranie-dywanow-i-wykladzin-piaseczno/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna
+/pranie-dywanow-i-wykladzin-nadarzyn/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-dywanow-i-wykladzin-tarczyn/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-dywanow-i-wykladzin-gora-kalwaria/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/pranie-wykladzin-konstancin-jeziorna/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna; Konstancin opisany na stronie Piaseczna
+/czyszczenie-posadzek-piaseczno/,/doczyszczanie-posadzek-piaseczno/,301,Stary adres WordPressa: strona lokalna
+/czyszczenie-posadzek-nadarzyn/,/doczyszczanie-posadzek-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/czyszczenie-posadzek-tarczyn/,/doczyszczanie-posadzek-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/czyszczenie-posadzek-konstancin-jeziorna/,/doczyszczanie-posadzek-piaseczno/,301,Stary adres WordPressa: strona lokalna; najblizsza oferta to Piaseczno
+/czyszczenie-posadzek-warszawa-ursynow/,/doczyszczanie-posadzek-warszawa/,301,Stary adres WordPressa: strona lokalna
+/neutralizacja-niechcianych-zapachow/,/#ozonowanie,301,Stary adres WordPressa: krotka oferta na stronie glownej
+/zamglawianie/,/#ozonowanie,301,Stary adres WordPressa: krotka oferta na stronie glownej
+/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/,/#ozonowanie,301,Stary adres WordPressa: nowa wersja nie oferuje dezynsekcji ani dozodoracji
+/ozonowanie-piaseczno/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
+/ozonowanie-nadarzyn/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
+/ozonowanie-tarczyn/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
+/ozonowanie-gora-kalwaria/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
