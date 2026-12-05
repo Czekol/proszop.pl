@@ -13,7 +13,7 @@ stary_adres,nowy_adres,status,uwagi
 /maszynowe-doczyszczanie-posadzek-i-fug/,/doczyszczanie-posadzek-warszawa/,301,Zweryfikowany stary adres; potwierdzić docelowy obszar
 /ozonowanie-i-likwidacja-alergenow/,/#ozonowanie,301,Zakres przeniesiony zgodnie z wytycznymi
 /galeria/,/o-nas/#realizacje,301,Stary adres WordPressa: pelna galeria jest na stronie O nas
-/wspolpracujemy/,/o-nas/,301,Stary adres WordPressa: brak odpowiednika (lista partnerow)
+/wspolpracujemy/,/,301,"Stary adres WordPressa: brak odpowiednika (lista partnerow), na strone glowna"
 /zaplecze-sprzetowe/,/pranie-wykladzin-warszawa/#premium,301,Stary adres WordPressa: maszyny MI 39-23 opisane w sekcji premium
 /metody-czyszczenia/,/blog/vlm-czy-ekstrakcja/,301,Stary adres WordPressa: tresc o kapsulkowaniu i VLM odpowiada poradnikowi o doborze metody
 /jak-samodzielnie-odplamic-tapicerke/,/blog/,301,Stary adres WordPressa: wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul
@@ -30,7 +30,7 @@ stary_adres,nowy_adres,status,uwagi
 /czyszczenie-tapicerki-meblowej-lesznowola/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna; Lesznowola obok Piaseczna
 /pranie-kanap-piaseczno/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: strona lokalna (kanapy)
 /pranie-kanap-warszawa/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: kanapy; oferta tapicerki jest w Piasecznie
-/pranie-tapicerki-samochodowej-piaseczno/,/pranie-tapicerki/,301,Stary adres WordPressa: nowa wersja nie oferuje tapicerki samochodowej
+/pranie-tapicerki-samochodowej-piaseczno/,/,301,"Stary adres WordPressa: nowa wersja nie oferuje tapicerki samochodowej, na strone glowna"
 /pranie-i-czyszczenie-materacy/,/pranie-tapicerki/#materace,301,Stary adres WordPressa: sekcja materace
 /odplamianie-i-usuwanie-moczu/,/pranie-tapicerki/#tapicerka,301,Stary adres WordPressa: brak osobnej strony
 /pranie-dywanow-i-wykladzin-piaseczno/,/pranie-wykladzin-piaseczno/,301,Stary adres WordPressa: strona lokalna
@@ -45,7 +45,7 @@ stary_adres,nowy_adres,status,uwagi
 /czyszczenie-posadzek-warszawa-ursynow/,/doczyszczanie-posadzek-warszawa/,301,Stary adres WordPressa: strona lokalna
 /neutralizacja-niechcianych-zapachow/,/#ozonowanie,301,Stary adres WordPressa: krotka oferta na stronie glownej
 /zamglawianie/,/#ozonowanie,301,Stary adres WordPressa: krotka oferta na stronie glownej
-/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/,/#ozonowanie,301,Stary adres WordPressa: nowa wersja nie oferuje dezynsekcji ani dozodoracji
+/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/,/,301,"Stary adres WordPressa: nowa wersja nie oferuje dezynsekcji ani dozodoracji, na strone glowna"
 /ozonowanie-piaseczno/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
 /ozonowanie-nadarzyn/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna
 /ozonowanie-tarczyn/,/#ozonowanie,301,Stary adres WordPressa: strona lokalna

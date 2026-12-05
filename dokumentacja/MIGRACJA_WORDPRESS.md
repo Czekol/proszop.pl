@@ -63,7 +63,7 @@ Adresy z końcowym `/` i bez niego działają tak samo.
 | `/maszynowe-doczyszczanie-posadzek-i-fug/` | `/doczyszczanie-posadzek-warszawa/` | Zweryfikowany stary adres; potwierdzić docelowy obszar |
 | `/ozonowanie-i-likwidacja-alergenow/` | `/#ozonowanie` | Zakres przeniesiony zgodnie z wytycznymi |
 | `/galeria/` | `/o-nas/#realizacje` | pelna galeria jest na stronie O nas |
-| `/wspolpracujemy/` | `/o-nas/` | brak odpowiednika (lista partnerow) |
+| `/wspolpracujemy/` | `/` | brak odpowiednika (lista partnerów), na stronę główną |
 | `/zaplecze-sprzetowe/` | `/pranie-wykladzin-warszawa/#premium` | maszyny MI 39-23 opisane w sekcji premium |
 | `/metody-czyszczenia/` | `/blog/vlm-czy-ekstrakcja/` | tresc o kapsulkowaniu i VLM odpowiada poradnikowi o doborze metody |
 | `/jak-samodzielnie-odplamic-tapicerke/` | `/blog/` | wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul |
@@ -80,7 +80,7 @@ Adresy z końcowym `/` i bez niego działają tak samo.
 | `/czyszczenie-tapicerki-meblowej-lesznowola/` | `/pranie-tapicerki/#tapicerka` | strona lokalna; Lesznowola obok Piaseczna |
 | `/pranie-kanap-piaseczno/` | `/pranie-tapicerki/#tapicerka` | strona lokalna (kanapy) |
 | `/pranie-kanap-warszawa/` | `/pranie-tapicerki/#tapicerka` | kanapy; oferta tapicerki jest w Piasecznie |
-| `/pranie-tapicerki-samochodowej-piaseczno/` | `/pranie-tapicerki/` | nowa wersja nie oferuje tapicerki samochodowej |
+| `/pranie-tapicerki-samochodowej-piaseczno/` | `/` | nowa wersja nie oferuje tapicerki samochodowej, na stronę główną |
 | `/pranie-i-czyszczenie-materacy/` | `/pranie-tapicerki/#materace` | sekcja materace |
 | `/odplamianie-i-usuwanie-moczu/` | `/pranie-tapicerki/#tapicerka` | brak osobnej strony |
 | `/pranie-dywanow-i-wykladzin-piaseczno/` | `/pranie-wykladzin-piaseczno/` | strona lokalna |
@@ -95,7 +95,7 @@ Adresy z końcowym `/` i bez niego działają tak samo.
 | `/czyszczenie-posadzek-warszawa-ursynow/` | `/doczyszczanie-posadzek-warszawa/` | strona lokalna |
 | `/neutralizacja-niechcianych-zapachow/` | `/#ozonowanie` | krotka oferta na stronie glownej |
 | `/zamglawianie/` | `/#ozonowanie` | krotka oferta na stronie glownej |
-| `/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/` | `/#ozonowanie` | nowa wersja nie oferuje dezynsekcji ani dozodoracji |
+| `/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/` | `/` | nowa wersja nie oferuje dezynsekcji ani dozodoracji, na stronę główną |
 | `/ozonowanie-piaseczno/` | `/#ozonowanie` | strona lokalna |
 | `/ozonowanie-nadarzyn/` | `/#ozonowanie` | strona lokalna |
 | `/ozonowanie-tarczyn/` | `/#ozonowanie` | strona lokalna |
@@ -110,10 +110,11 @@ celowo nie kierujemy wszystkiego na stronę główną (Google traktuje to jako s
 
 1. **Lokalne frazy SEO.** 22 strony lokalne WordPressa (Nadarzyn, Tarczyn, Góra Kalwaria, Konstancin-Jeziorna, Lesznowola) kierują na najbliższą stronę
    Piaseczna, bo V3 ma tylko strony Warszawy i Piaseczna. Widoczność na te miejscowości może spaść.
-2. **Brak odpowiedników:** tapicerka samochodowa, dezynsekcja/dozodoracja (DDD), tapicerka mebli biurowych, odplamianie moczu, "Współpracujemy".
-   Kierują na najbliższą stronę. Jeśli klient z nich rezygnuje, to jest OK; jeśli nie, trzeba dodać strony.
+2. **Brak odpowiednika kierują na stronę główną:** "Współpracujemy", tapicerka samochodowa i usługi DDD (dezynsekcja, dozodoracja).
+   Zbliżone tematy (odplamianie moczu, tapicerka mebli biurowych) mają najbliższą sekcję w `/pranie-tapicerki/#tapicerka`.
+   Jeśli klient chce którąś z usług oferować dalej, trzeba dodać stronę i zmienić cel w `build.py`.
 3. **3 stare wpisy bloga** (`/jak-samodzielnie-odplamic-tapicerke/`, `/jak-czesto-trzeba-prac-tapicerke-meblowa/`,
-   `/jak-usunac-nieprzyjemny-zapach-z-dywanu-lub-kanapy/`) kierują tymczasowo na `/blog/`. Instrukcja V3 zaleca zachować wartościowe artykuły
+   `/jak-usunac-nieprzyjemny-zapach-z-dywanu-lub-kanapy/`) kierują tymczasowo na listę `/blog/` (najbliższy odpowiednik, nie strona główna). Instrukcja V3 zaleca zachować wartościowe artykuły
    i ich adresy, więc docelowo przenieś je na nową stronę (eksport XML z WordPressa) i zmień cel w `build.py`.
 4. **`/proszop-pl-pranie-tapicerki-piaseczno-lesznowola-okolice/`** (najdłuższa strona lokalna, 1333 słowa) i jej duplikat
    `/pranie-tapicerki-piaseczno-lesznowola-okolice/` kierują na `/pranie-tapicerki/` (tapicerka, dywany, materace w Piasecznie).

@@ -144,7 +144,7 @@ REDIRECTS=[
 # (/, /o-nas/, /kontakt/, /cennik/, /blog/, /pranie-tapicerki/) nie wymagaja przekierowania.
 REDIRECTS+=[
 ('/galeria/','/o-nas/#realizacje','Stary adres WordPressa: pelna galeria jest na stronie O nas'),
-('/wspolpracujemy/','/o-nas/','Stary adres WordPressa: brak odpowiednika (lista partnerow)'),
+('/wspolpracujemy/','/','Stary adres WordPressa: brak odpowiednika (lista partnerow), na strone glowna'),
 ('/zaplecze-sprzetowe/','/pranie-wykladzin-warszawa/#premium','Stary adres WordPressa: maszyny MI 39-23 opisane w sekcji premium'),
 ('/metody-czyszczenia/','/blog/vlm-czy-ekstrakcja/','Stary adres WordPressa: tresc o kapsulkowaniu i VLM odpowiada poradnikowi o doborze metody'),
 ('/jak-samodzielnie-odplamic-tapicerke/','/blog/','Stary adres WordPressa: wpis bloga; tymczasowo na liste. Docelowo przeniesc artykul'),
@@ -161,7 +161,7 @@ REDIRECTS+=[
 ('/czyszczenie-tapicerki-meblowej-lesznowola/','/pranie-tapicerki/#tapicerka','Stary adres WordPressa: strona lokalna; Lesznowola obok Piaseczna'),
 ('/pranie-kanap-piaseczno/','/pranie-tapicerki/#tapicerka','Stary adres WordPressa: strona lokalna (kanapy)'),
 ('/pranie-kanap-warszawa/','/pranie-tapicerki/#tapicerka','Stary adres WordPressa: kanapy; oferta tapicerki jest w Piasecznie'),
-('/pranie-tapicerki-samochodowej-piaseczno/','/pranie-tapicerki/','Stary adres WordPressa: nowa wersja nie oferuje tapicerki samochodowej'),
+('/pranie-tapicerki-samochodowej-piaseczno/','/','Stary adres WordPressa: nowa wersja nie oferuje tapicerki samochodowej, na strone glowna'),
 ('/pranie-i-czyszczenie-materacy/','/pranie-tapicerki/#materace','Stary adres WordPressa: sekcja materace'),
 ('/odplamianie-i-usuwanie-moczu/','/pranie-tapicerki/#tapicerka','Stary adres WordPressa: brak osobnej strony'),
 ('/pranie-dywanow-i-wykladzin-piaseczno/','/pranie-wykladzin-piaseczno/','Stary adres WordPressa: strona lokalna'),
@@ -176,7 +176,7 @@ REDIRECTS+=[
 ('/czyszczenie-posadzek-warszawa-ursynow/','/doczyszczanie-posadzek-warszawa/','Stary adres WordPressa: strona lokalna'),
 ('/neutralizacja-niechcianych-zapachow/','/#ozonowanie','Stary adres WordPressa: krotka oferta na stronie glownej'),
 ('/zamglawianie/','/#ozonowanie','Stary adres WordPressa: krotka oferta na stronie glownej'),
-('/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/','/#ozonowanie','Stary adres WordPressa: nowa wersja nie oferuje dezynsekcji ani dozodoracji'),
+('/uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/','/','Stary adres WordPressa: nowa wersja nie oferuje dezynsekcji ani dozodoracji, na strone glowna'),
 ('/ozonowanie-piaseczno/','/#ozonowanie','Stary adres WordPressa: strona lokalna'),
 ('/ozonowanie-nadarzyn/','/#ozonowanie','Stary adres WordPressa: strona lokalna'),
 ('/ozonowanie-tarczyn/','/#ozonowanie','Stary adres WordPressa: strona lokalna'),
