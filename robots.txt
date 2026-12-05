@@ -1,4 +1,6 @@
+# BLOKADA INDEKSOWANIA (tymczasowa). Przy starcie strony zamień na:
+#   User-agent: *
+#   Disallow:
+#   Sitemap: https://proszop.pl/sitemap.xml
 User-agent: *
-Disallow:
-
-Sitemap: https://proszop.pl/sitemap.xml
+Disallow: /

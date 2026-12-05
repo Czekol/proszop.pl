@@ -6,6 +6,10 @@ Nowa wersja ma 8 podstron, więc **49 starych adresów trzeba zmapować na 8 now
 
 Pliki w repo: `.htaccess` (reguły), `sitemap.xml`, `robots.txt`, `sprawdz-przekierowania.sh` (test po wdrożeniu).
 
+> **STATUS: indeksowanie zablokowane (strona w przygotowaniu).** Trzy warstwy: `<meta robots noindex>` w każdym HTML,
+> nagłówek `X-Robots-Tag` w `.htaccess` (blok "BLOKADA INDEKSOWANIA") i `Disallow: /` w `robots.txt`.
+> **Przy starcie strony zdejmij wszystkie trzy** (instrukcja w p. 5, krok 3). Uwaga: wgranie tych plików na serwer teraz zablokuje też indeksowanie dzisiejszej, działającej strony.
+
 ## 1. Backup starej strony WordPress (zrób PRZED wgraniem czegokolwiek)
 
 Kopia musi mieć **dwie części: pliki + baza danych**. Same pliki albo sam eksport z panelu "Narzędzia -> Eksport" to nie backup.
@@ -146,7 +150,7 @@ strony głównej (`/#uslugi`) albo na ogólną stronę usługi. Adresy z końcow
    bo nowy blog ma 3 inne artykuły. Kierujemy je na `/blog.html`, ale lepiej przenieść te teksty do nowej wersji i zmienić cel na ich nowe adresy.
 4. **Zduplikowane strony** na starej stronie (`/pranie-kanap-piaseczno/` i `/pranie-kanap-warszawa/` mają ten sam tekst; `/pranie-tapicerki-piaseczno-lesznowola-okolice/` i wersja z `proszop-pl-` w nazwie). Obie idą w to samo miejsce, więc problemu nie ma.
 5. **Zanim ruszysz na produkcję, w nowej wersji trzeba jeszcze:**
-   - **usunąć `<meta name="robots" content="noindex, nofollow">`** ze wszystkich 8 plików HTML. Inaczej strona wypadnie z Google;
+   - **zdjąć blokadę indeksowania** (patrz p. 5, krok 3). Inaczej strona wypadnie z Google;
    - dodać `<link rel="canonical">` na każdej stronie;
    - zmienić link `https://proszop.pl/o-nas/` w `index.html` (sekcja "Poznaj naszą historię"), bo po migracji prowadzi z powrotem na stronę główną;
    - usunąć z stopki "wersja do konsultacji" i zdecydować, co z formularzem. Dziś to tylko `mailto:`, nic nie wysyła się na serwer;
@@ -155,9 +159,10 @@ strony głównej (`/#uslugi`) albo na ogólną stronę usługi. Adresy z końcow
 ## 5. Kolejność wdrożenia
 
 1. Backup (rozdział 1) i sprawdzenie, że da się go otworzyć.
-2. Poprawki z p. 4.5 (noindex, canonical, link o-nas).
-3. Wgranie nowych plików + `.htaccess` (najlepiej poza godzinami szczytu).
-4. Test: `./sprawdz-przekierowania.sh https://proszop.pl`. Wszystkie linie muszą mieć `OK`. Do tego otwórz ręcznie kilka starych adresów w oknie incognito.
-5. Search Console: dodaj `https://proszop.pl/sitemap.xml`, usuń stare mapy witryny, w "Sprawdzaniu adresu URL" poproś o zaindeksowanie strony głównej.
-6. Przez 2-4 tygodnie patrz w *Search Console -> Strony* na błędy 404 i spadki. Jeśli pojawią się nowe stare adresy, dopisz je do `.htaccess`.
-7. Przekierowania zostaw na stałe (min. rok). Dla Google 301 przenosi większość mocy SEO, ale rankingi i tak mogą chwilę się wahać.
+2. Poprawki z p. 4.5 (canonical, link o-nas).
+3. **Odblokuj indeksowanie:** usuń `noindex` z 8 plików HTML, usuń blok "BLOKADA INDEKSOWANIA" z `.htaccess`, w `robots.txt` zamień `Disallow: /` na `Disallow:` i dodaj linię `Sitemap: https://proszop.pl/sitemap.xml`.
+4. Wgranie nowych plików + `.htaccess` (najlepiej poza godzinami szczytu).
+5. Test: `./sprawdz-przekierowania.sh https://proszop.pl`. Wszystkie linie muszą mieć `OK`. Do tego otwórz ręcznie kilka starych adresów w oknie incognito.
+6. Search Console: dodaj `https://proszop.pl/sitemap.xml`, usuń stare mapy witryny, w "Sprawdzaniu adresu URL" poproś o zaindeksowanie strony głównej.
+7. Przez 2-4 tygodnie patrz w *Search Console -> Strony* na błędy 404 i spadki. Jeśli pojawią się nowe stare adresy, dopisz je do `.htaccess`.
+8. Przekierowania zostaw na stałe (min. rok). Dla Google 301 przenosi większość mocy SEO, ale rankingi i tak mogą chwilę się wahać.

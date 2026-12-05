@@ -6,6 +6,12 @@
 DirectoryIndex index.html
 Options -Indexes
 
+# >>> BLOKADA INDEKSOWANIA (tymczasowa): usuń ten blok przy starcie strony <<<
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+# <<< KONIEC BLOKADY INDEKSOWANIA <<<
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
