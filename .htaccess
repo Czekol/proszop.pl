@@ -1,0 +1,132 @@
+# =====================================================================
+# proszop.pl — przekierowania ze starej strony (WordPress) na nową
+# Wgraj do głównego katalogu strony (obok index.html). Wymaga Apache + mod_rewrite.
+# Szczegóły i tabela: MIGRACJA.md
+# =====================================================================
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Jedna wersja domeny: https + bez www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://proszop.pl%{REQUEST_URI} [R=301,L]
+
+# 2. Śmieci WordPressa
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)s=
+RewriteRule ^$ /? [R=301,L]
+RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^feed/?$ /blog.html [R=301,L]
+RewriteRule ^comments/feed/?$ - [G,L]
+
+# 3. Strony ze starej wersji -> odpowiedniki w nowej
+# Uwaga: [NE] zostawia #kotwicę w adresie docelowym.
+
+
+# --- Strony informacyjne ---
+RewriteRule ^o-nas/?$ /#o-nas [R=301,L,NE]
+RewriteRule ^kontakt/?$ /#kontakt [R=301,L,NE]
+RewriteRule ^galeria/?$ /#realizacje [R=301,L,NE]
+# Nowa strona nie ma cennika (wycena przez formularz)
+RewriteRule ^cennik/?$ /#kontakt [R=301,L,NE]
+# Brak odpowiednika (lista partnerów)
+RewriteRule ^wspolpracujemy/?$ / [R=301,L,NE]
+# Opis maszyn -> strona Premium / MI 39-23
+RewriteRule ^zaplecze-sprzetowe/?$ /premium.html [R=301,L,NE]
+# Treść o kapsułkowaniu = metoda VLM
+RewriteRule ^metody-czyszczenia/?$ /wykladziny-vlm.html [R=301,L,NE]
+
+# --- Blog ---
+RewriteRule ^blog/?$ /blog.html [R=301,L,NE]
+# Brak odpowiednika. Docelowo przenieść artykuł
+RewriteRule ^jak-samodzielnie-odplamic-tapicerke/?$ /blog.html [R=301,L,NE]
+# Brak odpowiednika. Docelowo przenieść artykuł
+RewriteRule ^jak-czesto-trzeba-prac-tapicerke-meblowa/?$ /blog.html [R=301,L,NE]
+# Brak odpowiednika. Docelowo przenieść artykuł
+RewriteRule ^jak-usunac-nieprzyjemny-zapach-z-dywanu-lub-kanapy/?$ /blog.html [R=301,L,NE]
+
+# --- Wykładziny i dywany ---
+RewriteRule ^pranie-dywanow-i-wykladzin/?$ /wykladziny-vlm.html [R=301,L,NE]
+RewriteRule ^pranie-dywanow-i-wykladzin/pranie-dywanow-i-wykladzin-biurowych/?$ /wykladziny-vlm.html [R=301,L,NE]
+RewriteRule ^pranie-dywanow-i-wykladzin/pranie-dywanow-i-wykladzin-biurowych/profesjonalne-czyszczenie-wykladzin-biurowych-vlm-w-warszawie-i-okolicach/?$ /wykladziny-vlm.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-dywanow-i-wykladzin-piaseczno/?$ /wykladziny-vlm.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-dywanow-i-wykladzin-nadarzyn/?$ /wykladziny-vlm.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-dywanow-i-wykladzin-tarczyn/?$ /wykladziny-vlm.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-dywanow-i-wykladzin-gora-kalwaria/?$ /wykladziny-vlm.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-wykladzin-konstancin-jeziorna/?$ /wykladziny-vlm.html [R=301,L,NE]
+
+# --- Tapicerka ---
+# Brak osobnej podstrony w nowej wersji
+RewriteRule ^pranie-tapicerki/?$ /#uslugi [R=301,L,NE]
+# Brak osobnej podstrony w nowej wersji
+RewriteRule ^pranie-tapicerki-mebli-biurowych/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-tapicerki-meblowej-piaseczno/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-tapicerki-meblowej-nadarzyn/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-tapicerki-meblowej-tarczyn/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-tapicerki-meblowej-gora-kalwaria/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-tapicerki-meblowej-konstancin-jeziorna/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-tapicerki-meblowej-lesznowola/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-kanap-piaseczno/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^pranie-kanap-warszawa/?$ /#uslugi [R=301,L,NE]
+# Duplikat następnej
+RewriteRule ^pranie-tapicerki-piaseczno-lesznowola-okolice/?$ /#uslugi [R=301,L,NE]
+# Duplikat poprzedniej
+RewriteRule ^proszop-pl-pranie-tapicerki-piaseczno-lesznowola-okolice/?$ /#uslugi [R=301,L,NE]
+# Nowa wersja nie ma tapicerki samochodowej
+RewriteRule ^pranie-tapicerki-samochodowej-piaseczno/?$ /#uslugi [R=301,L,NE]
+# Nowa wersja nie ma materacy
+RewriteRule ^pranie-i-czyszczenie-materacy/?$ /#uslugi [R=301,L,NE]
+# Brak odpowiednika
+RewriteRule ^odplamianie-i-usuwanie-moczu/?$ /#uslugi [R=301,L,NE]
+
+# --- Posadzki ---
+# Brak osobnej podstrony w nowej wersji
+RewriteRule ^maszynowe-doczyszczanie-posadzek-i-fug/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-posadzek-piaseczno/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-posadzek-nadarzyn/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-posadzek-tarczyn/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-posadzek-warszawa-ursynow/?$ /#uslugi [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^czyszczenie-posadzek-konstancin-jeziorna/?$ /#uslugi [R=301,L,NE]
+
+# --- Higiena wnętrz ---
+RewriteRule ^ozonowanie-i-likwidacja-alergenow/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+RewriteRule ^neutralizacja-niechcianych-zapachow/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+RewriteRule ^zamglawianie/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+# Nowa wersja nie ma dezynsekcji ani dozodoracji
+RewriteRule ^uslugi-ddd-dezynfekcja-dezynsekcja-dozodoracja/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^ozonowanie-piaseczno/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^ozonowanie-nadarzyn/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^ozonowanie-tarczyn/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+# Strona lokalna
+RewriteRule ^ozonowanie-gora-kalwaria/?$ /dezynfekcja-alergeny.html [R=301,L,NE]
+
+# 4. Techniczne ścieżki WordPressa: usunięte na stałe (410).
+# wp-content/uploads/ ZOSTAJE (obrazki i PDF-y z zewnętrznych linków), reszta znika.
+RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]
+RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]
+</IfModule>
