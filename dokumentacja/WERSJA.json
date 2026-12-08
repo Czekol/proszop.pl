@@ -1,0 +1,12 @@
+{
+  "data_paczki": "2026-12-07",
+  "source_commit": "f88a47ead02c156f41a74f2307cd896c772b7db1",
+  "wersja_podgladu": 7,
+  "liczba_stron_tresci": 16,
+  "strona_404": 1,
+  "liczba_plikow_graficznych": 51,
+  "glowna_sha256_production": "d21e2451f164934a3cfaa77efe5bf22d237f0665cc15aa15361a9593cc6e40e5",
+  "garaze": "/mycie-hal-garazy-magazynow/",
+  "pns": "/proszop-w-pytaniu-na-sniadanie/",
+  "formularz_domyslnie": "szkic email; zachowac biezaca konfiguracje Bartka na LH"
+}

@@ -48,6 +48,14 @@
     "index": true
   },
   {
+    "path": "/mycie-hal-garazy-magazynow/",
+    "file": "mycie-hal-garazy-magazynow/index.html",
+    "title": "Mycie hal, garaży i magazynów Warszawa, Piaseczno | ProSzop",
+    "description": "Maszynowe mycie posadzek w halach, garażach i magazynach. Warszawa, Piaseczno i okolice. Uzgodniony zakres, organizacja pracy i indywidualna wycena.",
+    "kind": "service",
+    "index": true
+  },
+  {
     "path": "/cennik/",
     "file": "cennik/index.html",
     "title": "Cennik usług czyszczenia – wycena indywidualna | ProSzop",
@@ -61,6 +69,14 @@
     "title": "O ProSzop – zespół i zdjęcia realizacji od 2016 roku",
     "description": "Poznaj ProSzop i zobacz zdjęcia czyszczenia wykładzin, tapicerki i posadzek. Praca zespołu, technologia MI 39-23 oraz porównania przed i po.",
     "kind": "page",
+    "index": true
+  },
+  {
+    "path": "/proszop-w-pytaniu-na-sniadanie/",
+    "file": "proszop-w-pytaniu-na-sniadanie/index.html",
+    "title": "ProSzop w Pytaniu na Śniadanie – Adam Zadruski | TVP2",
+    "description": "Adam Zadruski z ProSzop w Pytaniu na Śniadanie TVP2. Czyszczenie kanap i materacy, kadry z występów oraz zdjęcia ze studia.",
+    "kind": "media",
     "index": true
   },
   {

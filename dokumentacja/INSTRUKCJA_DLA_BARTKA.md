@@ -1,109 +1,101 @@
-# ProSzop — V3 SEO, 2 grudnia 2026
+# ProSzop — pełny projekt dla Bartka
 
-Projekt rozwinięty według „STRUKTURA PODSTRON(1).odt”. Zachowany wygląd strony głównej, zdjęcie w biurowcu, galeria, kolory i charakter poprzedniej wersji. Dodano osobne strony usług z lokalnymi treściami. Adam potwierdził: **wycena indywidualna, odbiorca zapytań info@proszop.pl**.
+Wersja zbiorcza z 7 grudnia 2026. Baza: najnowszy projekt z podstroną hal, garaży i magazynów, podstroną PNŚ oraz nowymi zdjęciami realizacji.
 
-## Co jest w paczce
+## Co zawiera paczka
 
-- `strona/` — gotowy statyczny HTML, CSS, JS, zdjęcia, fonty, sitemap.xml i robots.txt dla głównego katalogu domeny proszop.pl.
-- `uruchomienie_LH/` — konfiguracja Apache `.htaccess`, kod PHP formularza i przykład prywatnej konfiguracji. Tych plików nie należy hurtowo kopiować do katalogu publicznego.
-- `dokumentacja/` — instrukcja, mapa adresów, lista braków i raport kontroli.
-- `zrodla/` — źródła wspólnych elementów i generator Python 3.12. Nie wymagają WordPressa, npm ani procesu Node na serwerze.
+Wszystkie elementy są już połączone. Nie trzeba pobierać ani scalać poprzednich paczek.
 
-Paczka nie zawiera haseł, danych panelu LH ani konfiguracji kont reklamowych. Nie zmieniano witryny produkcyjnej ani sklepu.
+| Folder | Zawartość |
+| --- | --- |
+| `strona/` | Kompletna wersja produkcyjna strony: HTML, CSS, JS, wszystkie zdjęcia, logo, fonty, robots.txt, sitemap.xml, strona 404 i pliki odsyłające ze starych adresów |
+| `zrodla/` | Pełne źródła szablonów, treści, generator, walidator i manifesty; pliki zdjęć są w sąsiednim `strona/assets/` |
+| `uruchomienie_LH/` | PHP formularza, przykładowa prywatna konfiguracja i reguły Apache do scalenia z konfiguracją hostingu |
+| `dokumentacja/` | Niniejsza instrukcja, aktualne adresy i metadane, inwentarz zdjęć, sumy kontrolne i raport |
+| `integracja_PNS/` | Pomocnicze fragmenty nowej galerii oraz linków do PNŚ do scalenia z plikami, które Bartek zmienił już na LH |
 
-## Struktura treści
+## Aktualizacja działającej strony — ważne ustalenie Adama
 
-| Adres | Zakres |
-|---|---|
-| `/` | Strona główna, oferta, realizacje, premium, ozonowanie i kontakt |
-| `/pranie-tapicerki/` | Tapicerka, dywany i materace — Piaseczno |
-| `/pranie-wykladzin-warszawa/` | Wykładziny, VLM, organizacja pracy B2B — Warszawa |
-| `/pranie-wykladzin-piaseczno/` | Wykładziny w gabinetach, lokalach i domach — Piaseczno |
-| `/doczyszczanie-posadzek-warszawa/` | Posadzki, fugi, polimeryzacja — Warszawa |
-| `/doczyszczanie-posadzek-piaseczno/` | Posadzki i fugi — Piaseczno |
-| `/cennik/` | Wycena indywidualna i czynniki kosztowe; także ozonowanie |
-| `/o-nas/` | Firma i pełna galeria 23 zdjęć |
-| `/kontakt/` | Dane firmy, dojazd, formularz |
-| `/polityka-prywatnosci/` | Treść do dostosowania do ostatecznej konfiguracji |
+**Obecną stronę główną zachowujemy bez zmian.** Gotowy `strona/index.html` jest częścią kompletnego projektu, lecz przy aktualizacji działającej witryny nie ma potrzeby zastępowania nim głównej. Zgodność tego pliku z zaakceptowaną wersją projektu jest sprawdzana sumą SHA-256. To nie jest porównanie z plikiem znajdującym się obecnie na LH.
 
-To 10 podstawowych stron łącznie z główną. Dodatkowo lista bloga i trzy poradniki pod `/blog/`. `404.html` i pliki odsyłające ze starych adresów są techniczne, nie stanowią nowych podstron SEO.
+Przed aktualizacją zrób kopię obecnych plików. Wgraj nowe podstrony i ich zasoby, a istniejące podstrony porównaj ze swoją wersją na serwerze. Zachowaj swoje aktualne `site-config.js`, `.htaccess`, backend formularza, konfigurację poczty i pomiaru. Jeśli lokalne nagłówki albo stopki zostały zmienione, przenieś ich bieżący wariant na nowe podstrony. Nie aktualizuj wyglądu głównej przy okazji tej paczki.
 
-Menu „Oferta” ma sześć grup: tapicerka, dywany, materace, wykładziny, posadzki oraz ozonowanie/higiena. Pierwsze trzy prowadzą do odpowiednich sekcji wspólnej strony Piaseczna. Wykładziny i posadzki mają wybór miasta. Ozonowanie nie dostało osobnej strony usługowej; dawny rozbudowany poradnik pozostaje na blogu. Premium występuje na głównej i w opisach usług.
+Zdjęcia, odnośniki i opisy PNŚ są już w kompletnych podstronach w `strona/`. Fragmentów z `integracja_PNS/` używaj tylko wtedy, gdy chcesz przenieść sam dodatek do nowszych plików z LH; nie wklejaj ich ponownie do gotowych plików z tej paczki.
 
-## Wdrożenie na LH
+Podstrona hal, garaży i magazynów jest w całości w `strona/mycie-hal-garazy-magazynow/`, wraz z `hale.css` i dwoma zdjęciami w `assets/hale-garaze-magazyny/`. Odnośniki w projekcie są już przygotowane. Nie trzeba powtarzać dawnej instrukcji dodawania kafelka do głównej. Gdy na działającej głównej nie ma jeszcze tego odnośnika, zostaw ją zgodnie z ustaleniem Adama; usługa ma także wejścia z podstron posadzek i cennika.
 
-1. Zrób kopię obecnych plików WordPressa, bazy i `.htaccess`. Zachowaj możliwość powrotu do działającej wersji. Sklep `sklep-proszop.pl` ma pozostać bez zmian.
-2. Zalogowanie do panelu LH wymaga kontaktu z Adamem po kod. Użyj przekazanych osobno danych; paczka ich nie zawiera.
-3. Najpierw uruchom stronę w osobnym katalogu lub na testowej subdomenie z właściwym katalogiem głównym. Adresy zasobów zaczynają się od `/`, więc strona nie jest przeznaczona do otwierania z dysku ani bez zmian pod ścieżką typu `proszop.pl/test/`.
-4. **Na testach zastosuj `noindex, follow`.** Najprościej zbudować źródła bez flagi `--production`, albo ustawić tymczasowy nagłówek `X-Robots-Tag: noindex`. Nie blokuj całej strony w robots.txt, jeśli robot ma odczytać noindex. Załączony katalog `strona/` ma indeksowanie włączone dla docelowych stron treści, z wyjątkiem polityki prywatności i przekierowań.
-5. Skopiuj zawartość `strona/` do uzgodnionego katalogu witryny. Potwierdź SSL, preferowany host `https://proszop.pl/`, poprawne MIME dla plików i kompresję po stronie hostingu. Nie zmieniaj ustawień poczty i sklepu przy okazji przełączenia strony.
-6. Uzupełnij brakujące treści wskazane w `BRAKI_I_URUCHOMIENIE.md`. Nie publikuj widocznych oznaczeń `[DO UZUPEŁNIENIA]` jako finalnej oferty.
-7. Sprawdź mapę starych URL i zachowanie dotychczasowego bloga — szczegóły poniżej. Dopiero potem przełącz domenę na nowy katalog.
-8. Uruchom i przetestuj formularz na LH. Do czasu potwierdzenia odbioru wiadomości pozostaw w `site-config.js` `formEndpoint: null`; strona przygotowuje wtedy e-mail, bez udawania wysyłki internetowej.
-9. Na docelowej domenie usuń blokady indeksacji przeznaczone dla testów. Sprawdź kody 200/301/404, canonical oraz sitemap.xml. Dodaj lub odśwież mapę w Search Console i skontroluj kilka ważnych adresów.
+## Wdrożenie plików
 
-## Formularz PHP
+`strona/` jest przeznaczona do katalogu głównego domeny lub testowej subdomeny. Ścieżki zasobów zaczynają się od `/`. Nie otwieraj stron dwuklikiem z dysku ani pod podkatalogiem `/test/` bez dostosowania ścieżek.
 
-Endpoint jest oddzielony od statycznego podglądu. Wymaga PHP 8.0+ oraz działającej i dopuszczonej funkcji `mail()` na LH. **Kod nie został uruchomiony na LH ani przetestowany interpreterem PHP w środowisku przygotowania projektu.** Aktywacja wymaga testów poniżej; bez nich nie należy uznawać wysyłki za gotową.
+Na pustym środowisku testowym można wgrać całą zawartość `strona/`. Na istniejącym proszop.pl scal zmiany z aktualnymi plikami, zgodnie z ustaleniem powyżej. Nie publikuj folderów źródeł, dokumentacji ani prywatnej konfiguracji.
 
-1. Plik `uruchomienie_LH/api/zapytanie.php` umieść jako `<katalog-domeny>/api/zapytanie.php`.
-2. Utwórz prywatny katalog obok katalogu domeny: `<katalog-nadrzedny>/proszop-private/`. Skopiuj tam `form-config.example.php` pod nazwą `form-config.php`. W kodzie domyślna ścieżka wynosi `dirname(__DIR__, 2) . '/proszop-private/form-config.php'`. Można wskazać inną bezpieczną ścieżkę przez zmienną środowiskową `PROSZOP_FORM_CONFIG`.
-3. **Nie umieszczaj prywatnego katalogu pod publicznym adresem WWW.** Ogranicz jego uprawnienia do użytkownika procesu PHP. Skrypt tworzy w nim katalog limitowania wysyłek; sprawdź możliwość zapisu.
-4. Potwierdź odbiorcę `info@proszop.pl`, prawidłowy nadawca z własnej domeny, obsługę `mail()` i konfigurację poczty domenowej. Jeżeli LH wymaga SMTP, zastąp sam transport poczty sprawdzoną biblioteką SMTP po swojej stronie; hasła przechowuj tylko w prywatnej konfiguracji. W tej paczce transport SMTP nie jest zaimplementowany.
-5. Wygeneruj `rate_secret`, np. `php -r 'echo bin2hex(random_bytes(32));'`. Wpisz wynik do prywatnej konfiguracji, ustaw `enabled` na `true` i sprawdź właściwe `allowed_origins`.
-6. Potwierdź, że PHP widzi HTTPS (flaga serwera lub port 443). Jeśli hosting terminuję TLS w proxy, dopasuj sprawdzanie wyłącznie do zaufanej konfiguracji LH — nie ufaj dowolnym nagłówkom przesyłanym przez klienta.
-7. W publicznym `site-config.js` wpisz `formEndpoint: '/api/zapytanie.php'`. Nie wpisuj tam żadnych haseł. Odśwież cache tego pliku.
-8. Sprawdź składnię `php -l api/zapytanie.php` i prywatnego configu. Następnie wykonaj test formularza z własnymi danymi testowymi: odbiór w `info@proszop.pl`, polskie znaki, Reply-To, brak wiadomości w spamie oraz poprawna odpowiedź dla błędu wysyłki.
-9. Sprawdź brak zgody, niepoprawny e-mail/telefon, pusty opis, obce Origin, brak lub wygaśnięcie tokenu i limit żądań. Potwierdź działanie sesji PHP i cookies na rzeczywistym HTTPS. Domyślny limit to 6 prawidłowo zwalidowanych prób na godzinę z adresu IP; oceń, czy odpowiada ruchowi i konfiguracji reverse proxy.
+Reguły `uruchomienie_LH/.htaccess` zawierają DirectoryIndex, stronę 404, 51 mapowań 301 (43 stare adresy WordPressa i 8 adresów wcześniejszego projektu), reguły techniczne WordPressa oraz tymczasową blokadę indeksowania (nagłówek `X-Robots-Tag`, do zdjęcia przy starcie; patrz `MIGRACJA_WORDPRESS.md`). Złącz je z bieżącą konfiguracją, zamiast nadpisywać ją w całości. Nie usuwaj istniejących artykułów i adresów tylko dlatego, że nie ma ich w projekcie — paczka zawiera projekt strony, a nie kopię całego konta hostingowego.
 
-GET endpointu wydaje token sesyjny, POST przyjmuje JSON. Pola: `name`, `phone`, `email`, `service`, `city`, `description`, `consent` (boolean), `website` (puste), `token`. Sukces HTTP 200 wymaga `accepted: true`. `mail()` zwracające true oznacza przyjęcie przez transport poczty, nie dowód dostarczenia do skrzynki — komunikat klienta odzwierciedla to rozróżnienie. Błędy walidacji mają kod 422, CSRF/Origin 403, limit 429, niedostępność 503. Formularz nie zapisuje treści zapytań w plikach rate limit.
+## Podstrony, zdjęcia i SEO
 
-## GA4 i Google Ads
+Projekt obejmuje 12 stron podstawowych, listę bloga i 3 artykuły, czyli 16 stron treści, oraz `404.html`. Pełna lista z title, description i ustawieniami indeksowania jest w `METADANE_I_ADRESY.csv`.
 
-Domyślnie pomiar jest wyłączony: nie ma identyfikatorów i nie ładujemy Google. W `site-config.js` przygotowano `analyticsId`, `adsId`, `adsPhoneLabel`, `adsLeadLabel`. Włączenie wymaga uzupełnienia polityki prywatności i sprawdzenia zgód w docelowej konfiguracji.
+- Strona główna.
+- Tapicerka, dywany i materace — Piaseczno.
+- Wykładziny — Warszawa i Piaseczno.
+- Posadzki — Warszawa i Piaseczno.
+- Maszynowe mycie hal, garaży i magazynów.
+- ProSzop w „Pytaniu na Śniadanie”.
+- Cennik, „O nas”, kontakt i polityka prywatności.
+- Blog oraz poradniki o planowaniu VLM, VLM/ekstrakcji i higienie wnętrz.
 
-- Po odpowiedniej zgodzie: `phone_click` dla linku `tel:` oraz `generate_lead` dopiero po odpowiedzi `accepted: true` z endpointu.
-- Przygotowanie szkicu e-maila, błędna walidacja lub błąd serwera nie są sukcesem formularza.
-- Kod nie dodaje nazwiska, telefonu, e-maila ani opisu zlecenia do zdarzeń. Do GA4 przekazywana jest ścieżka strony bez parametrów zapytania. Enhanced conversions i sygnały reklamowe są wyłączone w kodzie; sprawdź również ustawienia kont, automatyczny pomiar formularzy i pozostałe tagi, aby nie dublować konwersji.
-- Baner jest widoczny dopiero po konfiguracji identyfikatorów. Odrzucenie opcjonalnych plików nie blokuje formularza. Decyzję można zmienić w stopce. Konfiguracja Google Consent Mode nie zastępuje dostosowania dokumentacji prywatności ani testu rzeczywistego zachowania tagów.
-- Kliknięcie telefonu nie jest potwierdzeniem odbytej rozmowy. `generate_lead` oznacza przyjęcie zapytania przez serwer, a nie sprzedaż ani potwierdzony odbiór w skrzynce.
+„O nas” ma galerię 29 zdjęć. PNŚ ma 7 zdjęć, w tym kadry występów z 8.12.2023, 13.12.2024 i 28.05.2025. Daty pochodzą z kadrów programu. Nazwa jednego pliku źródłowego zawierała 2026, ale obraz wskazuje 28.05.2025. Zdjęciom ze studia bez czytelnej daty nie przypisano daty emisji. Nie ma niezweryfikowanych linków do filmów ani deklaracji rekomendacji firmy przez TVP.
 
-## Przekierowania i stary WordPress
+Wersja produkcyjna w `strona/` ma canonical na `https://proszop.pl/` i indeksowanie stron oferty. Polityka prywatności, strona 404 i techniczne pliki przekierowań pozostają noindex. Mapa zawiera 15 adresów. Jeśli mapa na LH ma więcej wartościowych adresów, zachowaj je i dodaj nowe. Podstron hal i PNŚ nie przekierowuj na inne usługi.
 
-`redirects.csv` zawiera 51 mapowań: 43 adresy starego WordPressa (sitemapa Yoast z 2026-12-05) i 8 adresów wcześniejszego projektu. Pełny opis, backup i kolejność wdrożenia: `MIGRACJA_WORDPRESS.md`. `uruchomienie_LH/.htaccess` to gotowa składnia dla Apache/mod_rewrite dla konkretnych ścieżek, do połączenia z konfiguracją faktycznego hostingu. Nie zakładamy, że LH obsługuje każdy serwer identycznie — potwierdź stosowane reguły. Dla Nginx przenieś tę samą mapę do konfiguracji serwera.
+Na środowisku testowym użyj wariantu podglądowego z noindex, budowanego bez `--production`, albo odpowiedniego nagłówka testowego. Po publikacji sprawdź statusy HTTP, canonical, robots i mapę strony. Aktualizacja mapy lub zgłoszenie URL w Search Console nie oznacza gwarancji pozycji.
 
-**Mapa pokrywa wszystkie adresy z sitemapy WordPressa, ale nie zastępuje Search Console.** Przed migracją pobierz listę adresów z WordPressa/sitemap i Search Console. Zachowaj wartościowe artykuły oraz ich adresy lub przypisz odpowiadającą im treść. Nie przekierowuj wszystkich nieznanych URL na stronę główną i nie usuwaj istniejących wpisów bloga tylko dlatego, że nowy projekt zawiera trzy poradniki.
+## Formularz, poczta i pomiar
 
-Reguły obejmują stare pliki projektu i zweryfikowane adresy ofertowe. W szczególności sprawdź mapowanie ogólnego `/pranie-dywanow-i-wykladzin/` na Warszawę oraz starej strony posadzek na Warszawę. Adresy `/kontakt/`, `/o-nas/`, `/cennik/`, `/pranie-tapicerki/` pozostają bez przekierowania do siebie.
+Ustalony kontakt to **info@proszop.pl**, telefon **669 002 969**, a ceny są ustalane indywidualnie.
 
-W podglądzie działają pliki odsyłające HTML, ponieważ hosting statyczny nie wykonuje `.htaccess`. Dopiero wdrożone reguły Apache dają rzeczywisty serwerowy status 301. Pliki odsyłające nie są ujęte w sitemap.xml. W razie migracji mediów uwzględnij także stare adresy obrazów z WordPressa, jeśli były indeksowane lub linkowane.
+Projektowy `site-config.js` ma `formEndpoint: null` i puste identyfikatory analityczne. W tym trybie formularz przygotowuje treść e-maila, ale nie wysyła jej automatycznie. Jeśli uruchomiłeś już wysyłkę lub pomiar na LH, zachowaj swoje ustawienia. Kod PHP i przykład konfiguracji są dołączone; szczegóły w `FORMULARZ_LH.md`.
 
-## Edycja źródeł i budowanie
+Jeżeli dopiero uruchamiasz PHP, endpoint umieszcza się pod `/api/zapytanie.php`, a `form-config.php` w prywatnym katalogu obok katalogu domeny. Przykład ma wysyłkę wyłączoną i nie zawiera haseł. Skonfiguruj dozwolone Origin, nadawcę, transport poczty i sekret limitowania. Dopiero po teście odbioru na info@proszop.pl ustaw w `site-config.js` właściwy endpoint.
 
-W `zrodla/`:
+Parametry GA4/Ads są w tym samym pliku. Zachowaj istniejący pomiar; przy nowej konfiguracji dopasuj zgody oraz politykę prywatności. Nie wstawiaj prywatnych danych ani haseł do publicznego JavaScript.
+
+## Treści do dopasowania do aktualnego wdrożenia
+
+W plikach projektu pozostają widoczne oznaczenia do uzupełnienia: opisy wybranych lokalnych realizacji oraz ustawienia polityki prywatności. Ich lista, wygenerowana z plików, znajduje się w `MIEJSCA_DO_UZUPELNIENIA.csv`. Przed wdrożeniem uzupełnij te miejsca prawdziwymi danymi lub usuń niepotrzebne bloki oczekujące na opis realizacji. Jeśli masz już te treści uzupełnione na LH, zachowaj je przy scalaniu. Nie zastępuj ich wcześniejszym tekstem projektu.
+
+## Praca ze źródłami — komplet bez wcześniejszych paczek
+
+Potrzebny jest Python 3; generator nie korzysta z zewnętrznych bibliotek. Na hostingu nie trzeba uruchamiać Pythona ani Node.
+
+Po rozpakowaniu pozostaw `strona/` i `zrodla/` obok siebie. W katalogu `zrodla/`:
 
 ```bash
 python3 scripts/build.py
 python3 scripts/verify.py
 ```
 
-To tworzy `dist/` w trybie podglądu z noindex. Przy pierwszym uruchomieniu obrazy zostaną skopiowane z sąsiedniego `strona/assets/`.
+Generator utworzy `zrodla/dist/` w trybie podglądu i pobierze zdjęcia z `../strona/assets/`. Podgląd uruchom poleceniem `python3 -m http.server 8000 --directory dist`, następnie otwórz `http://localhost:8000/`.
+
+Budowanie osobnej wersji produkcyjnej:
 
 ```bash
-python3 scripts/build.py --production --out ../strona
-python3 scripts/verify.py ../strona --production
+python3 scripts/build.py --production --out ../strona_wynikowa
+python3 scripts/verify.py ../strona_wynikowa --production
 ```
 
-- Treści usług: `src/data/services.py`.
-- Wspólny nagłówek, stopka i okno galerii: `src/partials/`.
-- Zaakceptowany wygląd głównej i artykuły bazowe: `src/templates/`.
-- Rozmieszczenie sekcji, formularze i metadane pozostałych stron: `scripts/build.py`.
-- Style: `src/styles-base.css` i `src/styles-seo.css`.
-- Interakcje: `src/app.js`.
-- Konfiguracja formularza i pomiaru: `src/site-config.js` (build kopiuje go do wynikowego katalogu, dlatego zachowaj własne ustawienia również w źródle).
+Nie kieruj generatora bezpośrednio na katalog działającej witryny — generator przebudowuje HTML. Pliki wynikowe najpierw porównaj z aktualnym wdrożeniem. Ochrona sum kontrolnych w walidatorze celowo wykryje zmianę zaakceptowanej głównej lub wspólnych zasobów.
 
-Polityka prywatności pozostaje noindex i poza sitemapą także w trybie produkcyjnym. Nie blokuje to indeksowania oferty. Po uzupełnieniu dokumentu można zmienić ustawienie tej strony świadomie. Pozostałe oznaczenia `[DO UZUPEŁNIENIA]` należy usunąć dopiero po dodaniu prawdziwych danych albo usunięciu niepotrzebnego bloku.
+| Edycja | Lokalizacja źródeł |
+| --- | --- |
+| Teksty usług | `src/data/services.py` |
+| Hale, garaże i magazyny | `src/data/halls.py`, `src/templates/mycie-hal-garazy-magazynow.html`, `src/styles-hale.css` |
+| PNŚ | `src/data/media.py`, `src/templates/proszop-w-pytaniu-na-sniadanie.html`, `src/styles-media.css` |
+| Główna i artykuły bazowe | `src/templates/` oraz składanie w `scripts/build.py` |
+| Nagłówek, stopka, galerie | `src/partials/` |
+| Formularze, metadane, linkowanie, mapa | `scripts/build.py` |
+| Interakcje | `src/app.js` |
+| Ustawienia formularza i pomiaru | `src/site-config.js` |
 
-## Kontrola przed przełączeniem domeny
-
-Sprawdź główną, pięć ofert, cennik, kontakt i blog na komputerze oraz telefonie. Potwierdź formularz z rzeczywistym odbiorem, linki telefoniczne, wybór miasta, galerię, rozsuwane FAQ i wyszukiwarkę bloga. Sprawdź nową mapę, przekierowania i status 404. Zmierz wydajność na LH po uruchomieniu cache/kompresji; w tej pracy nie wykonano audytu Lighthouse ani pomiarów Core Web Vitals na serwerze produkcyjnym.
+Ta paczka nie aktualizuje proszop.pl automatycznie. To pełny eksport projektu do wdrożenia i dalszej pracy przez Bartka.

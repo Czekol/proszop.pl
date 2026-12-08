@@ -8,9 +8,16 @@ SRC=ROOT/'src'
 SPEC=importlib.util.spec_from_file_location('services',SRC/'data/services.py')
 DATA=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(DATA)
 SERVICES=DATA.SERVICES
+HALLS_SPEC=importlib.util.spec_from_file_location('halls',SRC/'data/halls.py')
+HALLS=importlib.util.module_from_spec(HALLS_SPEC); HALLS_SPEC.loader.exec_module(HALLS)
+MEDIA_SPEC=importlib.util.spec_from_file_location('media',SRC/'data/media.py')
+MEDIA=importlib.util.module_from_spec(MEDIA_SPEC); MEDIA_SPEC.loader.exec_module(MEDIA)
 BASE='https://proszop.pl'
-VERSION='20261202-v3'
+VERSION='20261205-hale-v1'
 PHOTOS={p['file']:p for p in json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']}
+NEW_PHOTOS=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
+PHOTOS.update({p['file']:p for p in NEW_PHOTOS})
+WEBP_REPLACEMENTS={p['replaces']:p['file'] for p in NEW_PHOTOS if p.get('replaces')}
 e=html.escape
 
 def clean(s):return html.unescape(re.sub('<[^>]+>','',s)).strip()
@@ -68,6 +75,9 @@ def premium_block():
  return '''<section id="premium" class="premium-teaser"><div class="container premium-grid"><div><p class="eyebrow">PROSZOP PREMIUM · MI 39-23</p><h2>Technologia wspiera<br>dobrze dobraną metodę.</h2><p>Pracujemy również maszynami mikroimpulsacyjnymi MicroPulse MI 39-23. Wariant premium to ocena powierzchni, dobór osprzętu i uzgodniony zakres pracy — zastosowanie konkretnej maszyny zależy od podłoża oraz zaleceń producenta.</p><p>Przed wyceną omawiamy cel, spodziewany efekt i ograniczenia. Premium nie oznacza obietnicy usunięcia każdego śladu.</p><a class="button secondary" href="#zapytanie">Zapytaj o zakres premium</a></div><figure class="premium-work-photo">'''+image('czyszczenie-wykladzin-polregio-vlm-micropulse-warszawa.jpg')+'''<figcaption><strong>MI 39-23 w pracy</strong><span>Zdjęcie z portfolio ProSzop · czyszczenie wykładziny</span></figcaption></figure></div></section>'''
 
 def service_page(s):
+ # New photographs are confined to subpages. HOME retains its original references.
+ s={**s,'photo':WEBP_REPLACEMENTS.get(s['photo'],s['photo']),
+    'gallery':[WEBP_REPLACEMENTS.get(f,f) for f in s['gallery']]+MEDIA.SERVICE_PHOTOS.get(s['slug'],[])}
  city=s['city']; kind=s['kind']; pair=[p for p in SERVICES if p['kind']==kind and p['slug']!=s['slug']]
  switch=f'<div class="city-switch" aria-label="Obszar usługi"><span aria-current="page">{city}</span>'+''.join(f'<a href="/{p["slug"]}/">{p["city"]} →</a>' for p in pair)+'</div>'
  fig='contain' if PHOTOS[s['photo']].get('contain') or PHOTOS[s['photo']]['height']>PHOTOS[s['photo']]['width'] else ''
@@ -78,7 +88,10 @@ def service_page(s):
  if kind!='tapicerka':body+=premium_block()
  body+='<section class="section container service-gallery"><div class="section-heading"><div><p class="eyebrow">NASZA PRACA W PRAKTYCE</p><h2>Zobacz wybrane realizacje.</h2></div><a class="text-link" href="/o-nas/#realizacje">Cała galeria →</a></div><p class="service-gallery-note">Zdjęcia z portfolio ProSzop pokazują pracę zespołu i wybrane efekty. Nie przypisujemy im lokalizacji, której nie potwierdzono.</p><div class="gallery-grid">'+''.join(gallery_card(f) for f in s['gallery'])+'</div>'
  if city=='Piaseczno' or kind=='posadzki':body+=f'<p class="editor-note">[DO UZUPEŁNIENIA: opis konkretnej realizacji — {e(city)}, zakres prac, potwierdzona lokalizacja i zdjęcie.]</p>'
- body+='</section>'+faq_markup(s['faq'])+contact(kind,city)
+ body+='</section>'
+ if kind=='posadzki':body+='<div class="container"><aside class="halls-service-link"><h2>Planujesz mycie garażu, hali lub magazynu?</h2><p>Poznaj osobny zakres dla dużych powierzchni: przygotowanie obiektu, organizacja ruchu i mycie etapami.</p><a class="text-link" href="/mycie-hal-garazy-magazynow/">Maszynowe mycie hal, garaży i magazynów</a></aside></div>'
+ if kind=='tapicerka':body+='''<div class="container"><aside class="pns-service-link"><p class="eyebrow">PROSZOP W MEDIACH</p><h2>O tapicerce i materacach również w TVP2.</h2><p>Adam Zadruski występował w „Pytaniu na Śniadanie”, w materiałach o czyszczeniu kanap i materacy. Zobacz kadry z programu oraz zdjęcia ze studia.</p><a class="text-link" href="/proszop-w-pytaniu-na-sniadanie/">Zobacz ProSzop w PNŚ</a></aside></div>'''
+ body+=faq_markup(s['faq'])+contact(kind,city)
  schema=[{'@type':'Service','@id':BASE+'/'+s['slug']+'/#service','name':s['h1'],'serviceType':s['h1'],'provider':{'@id':BASE+'/#firma'},'areaServed':{'@type':'City','name':city},'url':BASE+'/'+s['slug']+'/','description':s['lead']},faq_schema(s['faq'])]
  return body,schema
 
@@ -87,6 +100,7 @@ GALLERY=section(HOME,'realizacje')
 ABOUT=section(HOME,'o-nas')
 def homepage():
  h=HOME
+ h=h.replace('<div class="special-services">',partial('halls-teaser.html')+'<div class="special-services">',1)
  h=h.replace('<span>Mniej wilgoci.</span></h1>','<span>Mniej wilgoci.</span><span class="hero-area">Warszawa · Piaseczno</span></h1>')
  h=h.replace('<button class="text-button" data-service="tapicerka">Poznaj usługę <span aria-hidden="true">+</span></button>','<p class="service-city">PIASECZNO</p><a class="text-button" href="/pranie-tapicerki/">Poznaj usługę →</a>')
  h=h.replace('<button class="text-button" data-service="dywany">Poznaj usługę <span aria-hidden="true">+</span></button>','<p class="service-city">PIASECZNO · TAKŻE MATERACE</p><a class="text-button" href="/pranie-tapicerki/#dywany">Poznaj usługę →</a>')
@@ -104,9 +118,22 @@ def homepage():
  faqs=[(clean(q),clean(a)) for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',h,re.S)]
  return h,[faq_schema(faqs)]
 
+def halls_page():
+ body=main_of(template('mycie-hal-garazy-magazynow.html'))
+ quote=form('posadzki')
+ quote=quote.replace('>Posadzki, fugi i polimeryzacja</option>','>Mycie hal, garaży i magazynów</option>')
+ quote=quote.replace('Zapytaj o swoją usługę','Zapytaj o mycie posadzki')
+ quote=quote.replace('Co wyczyścić, przybliżony metraż lub wymiary, zabrudzenia i dogodny termin?','Np. garaż, około 800 m², posadzka betonowa, piasek i ślady opon. Preferowany termin i godziny dostępu…')
+ quote=quote.replace('W podglądzie wiadomość nie jest wysyłana automatycznie. Możesz przygotować ją do wysłania ze swojej poczty.','Przygotuj treść zapytania, a następnie wyślij ją ze swojej poczty. Samo wypełnienie formularza nie wysyła wiadomości.')
+ body=body.replace('<!-- HALLS_FORM -->',quote)
+ body=body.replace('<!-- HALLS_FAQ -->',faq_markup(HALLS.FAQ).replace('<section class="faq-section section container">','<section id="pytania" class="faq-section section container halls-faq">',1))
+ schema=[{'@type':'Service','@id':BASE+HALLS.PATH+'#service','name':'Maszynowe mycie hal, garaży i magazynów','serviceType':'Maszynowe mycie posadzek w halach, garażach i magazynach','provider':{'@id':BASE+'/#firma'},'areaServed':[{'@type':'City','name':'Warszawa'},{'@type':'City','name':'Piaseczno'}],'url':BASE+HALLS.PATH,'description':HALLS.DESCRIPTION},faq_schema(HALLS.FAQ)]
+ return body,schema
+
 def cennik():
  h=page_hero('Cennik','Dobra wycena zaczyna się<br>od konkretów.','Każde zlecenie wyceniamy indywidualnie. Poznaj czynniki, które wpływają na koszt, i prześlij opis swojej powierzchni.')
  cards=[('Tapicerka, dywany i materace','Piaseczno','Liczba i wielkość mebli, wymiary, tkanina, plamy i dostęp do czyszczonych elementów.','tapicerka',[('/pranie-tapicerki/','Zakres w Piasecznie')]),('Wykładziny · VLM i ekstrakcja','Warszawa i Piaseczno','Metraż, rodzaj wykładziny, intensywność zabrudzeń, odplamianie, wybrana metoda i harmonogram obiektu.','wykladziny',[('/pranie-wykladzin-warszawa/','Warszawa'),('/pranie-wykladzin-piaseczno/','Piaseczno')]),('Posadzki, fugi i polimeryzacja','Warszawa i Piaseczno','Rodzaj i stan podłogi, spoiny, stare powłoki, zakres zabezpieczenia, metraż oraz czas wyłączenia powierzchni.','posadzki',[('/doczyszczanie-posadzek-warszawa/','Warszawa'),('/doczyszczanie-posadzek-piaseczno/','Piaseczno')]),('Ozonowanie i higiena wnętrz','Zakres i dojazd do ustalenia','Cel usługi, wielkość i układ pomieszczeń, źródło problemu, przygotowanie i warunki powrotu do użytkowania.','ozonowanie',[('/#ozonowanie','Ozonowanie i zamgławianie')]),('ProSzop Premium · MI 39-23','Dobór technologii do powierzchni','Ocena podłoża, dobrany osprzęt, uzgodniona praca nad zabrudzeniami i organizacja realizacji.','premium',[('/pranie-wykladzin-warszawa/#premium','Zakres premium')])]
+ cards.insert(3,('Hale, garaże i magazyny','Warszawa, Piaseczno i okolice','Metraż, rodzaj posadzki, zabrudzenia, przeszkody, dostęp do powierzchni i podział prac na strefy.','posadzki',[(HALLS.PATH,'Zakres i organizacja mycia')]))
  h+='<section class="section container"><div class="pricing-intro"><h2>Co obejmuje ustalenie ceny?</h2><p>Przed realizacją potwierdzamy zakres usługi, dojazd i ewentualne prace dodatkowe. Jeśli ocena na miejscu zmienia proponowany zakres, omawiamy to przed rozpoczęciem tych prac.</p></div><div class="pricing-grid">'
  for title,area,desc,kind,paths in cards:
   h+=f'<article class="pricing-card"><p class="eyebrow">{e(area.upper())}</p><h2>{e(title)}</h2><span class="price-label">Wycena indywidualna</span><p>{e(desc)}</p><div class="city-links">'+''.join(f'<a href="{url}">{label} →</a>' for url,label in paths)+f'</div><a class="button secondary" href="/kontakt/?usluga={kind}#zapytanie">Zapytaj o cenę</a></article>'
@@ -116,9 +143,27 @@ def cennik():
 def about():
  h=page_hero('O nas','Za czystością<br>stoją ludzie.','ProSzop to zespół pracujący w domach, biurach i obiektach. Od 2016 roku dobieramy metody czyszczenia do materiału, zabrudzeń i potrzeb użytkowników.')
  h+='''<section class="section container about-detail"><div><p class="eyebrow">ADAM ZADRUSKI · ZAŁOŻYCIEL PROSZOP</p><h2>Praktyka, która pomaga<br>wybrać właściwą metodę.</h2><p>ProSzop powstał w 2016 roku. Łączymy czyszczenie tapicerki, dywanów, wykładzin i podłóg z oceną materiału oraz organizacją pracy na miejscu.</p><p>Szczególnie dużo uwagi poświęcamy czyszczeniu niskowilgotnościowemu VLM w obiektach. W zależności od powierzchni stosujemy również ekstrakcję i metody łączone. W zapleczu mamy maszyny mikroimpulsacyjne MI 39-23.</p><p>Obsługujemy Warszawę, Piaseczno i południe aglomeracji. Przed przyjęciem zlecenia omawiamy zakres i możliwy efekt. Poniżej pokazujemy prawdziwe zdjęcia przekazane przez nasz zespół.</p><a class="button primary" href="/kontakt/">Porozmawiajmy o Twoim wnętrzu</a></div><img src="/assets/adam.jpg" alt="Adam Zadruski, założyciel ProSzop" width="1024" height="845" loading="lazy"></section>'''
- h+=GALLERY
+ h+=partial('pns-teaser.html')
+ gallery=GALLERY
+ for old,new in WEBP_REPLACEMENTS.items():
+  gallery=gallery.replace(PHOTOS[old]['src'],PHOTOS[new]['src'])
+ added=''.join(gallery_card(p['file']) for p in NEW_PHOTOS if p['category']!='media' and not p.get('replaces'))
+ gallery=gallery.replace('<div id="gallery-grid" class="gallery-grid">','<div id="gallery-grid" class="gallery-grid">'+added,1)
+ count=len(re.findall(r'class="gallery-item(?: |")',gallery))
+ gallery=re.sub(r'(<p id="gallery-count"[^>]*>).*?(</p>)',lambda m:m[1]+f'{count} zdjęć z realizacji'+m[2],gallery)
+ h+=gallery
  h+='''<section class="section container"><div class="section-heading"><div><p class="eyebrow">POZNAJ NASZE SPECJALIZACJE</p><h2>Jeden zespół.<br>Różne powierzchnie.</h2></div></div><div class="related-services"><a href="/pranie-wykladzin-warszawa/">Wykładziny w Warszawie</a><a href="/pranie-wykladzin-piaseczno/">Wykładziny w Piasecznie</a><a href="/pranie-tapicerki/">Tapicerka i dywany</a><a href="/doczyszczanie-posadzek-warszawa/">Posadzki i fugi</a></div></section>'''
  return h
+
+def media_page():
+ body=main_of(template('proszop-w-pytaniu-na-sniadanie.html'))
+ for token,file in MEDIA.PHOTOS.items():
+  p=PHOTOS[file];is_hero=token=='HERO'
+  caption=e(p['subtitle'])
+  if token.startswith('PORTRAIT_') or token=='BACKSTAGE':caption='<strong>'+e(p['title'])+'</strong>'+caption
+  photo=f'''<figure class="pns-photo"><a class="gallery-item pns-photo-link" href="/{p['src']}" data-image="/{p['src']}" data-category="media" data-caption="{e(p['title']+' — '+p['subtitle'])}" aria-label="Powiększ: {e(p['alt'])}">{image(file,loading='eager' if is_hero else 'lazy',extra='fetchpriority="high"' if is_hero else '')}<span class="enlarge">Powiększ zdjęcie</span></a><figcaption>{caption}</figcaption></figure>'''
+  body=body.replace('<!-- PHOTO_'+token+' -->',photo)
+ return body,[{'@type':'Person','@id':BASE+'/o-nas/#adam-zadruski','name':'Adam Zadruski','url':BASE+'/o-nas/','worksFor':{'@id':BASE+'/#firma'}}]
 
 def contact_page():
  return page_hero('Kontakt','Porozmawiajmy<br>o Twoim zleceniu.','Zadzwoń, napisz e-mail lub przygotuj zapytanie. Zdjęcia, lokalizacja i przybliżone wymiary pomogą nam określić zakres oraz cenę.')+'''<section class="container section contact-details"><div class="detail-grid"><article><h2 class="contact-small-heading">Kontakt</h2><p><a href="tel:+48669002969">669 002 969</a><br><a href="mailto:info@proszop.pl">info@proszop.pl</a></p></article><article><h2 class="contact-small-heading">Dane firmy</h2><p>PROSZOP sp. z o.o.<br>ul. Postępu 25ZZI/2<br>05-552 Wola Mrokowska</p></article><article><h2 class="contact-small-heading">Obszar dojazdu</h2><p>Warszawa, Piaseczno, Lesznowola, Mroków, Wola Mrokowska, Nadarzyn, Raszyn i Konstancin-Jeziorna. Dostępność usługi i termin potwierdzamy dla wskazanego adresu.</p></article></div></section>'''+contact()
@@ -203,21 +248,36 @@ def build(out,production=False):
   else:
    crumbs=[{'@type':'ListItem','position':1,'name':'Strona główna','item':BASE+'/'}]
    if kind=='article':crumbs.append({'@type':'ListItem','position':2,'name':'Blog','item':BASE+'/blog/'})
+   if kind=='media':crumbs.append({'@type':'ListItem','position':2,'name':'O nas','item':BASE+'/o-nas/'})
    crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':label or title.split(' |')[0],'item':canonical})
    graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
   graph.extend(extra or [])
+  if kind=='media':
+   graph[1]['about']={'@id':BASE+'/o-nas/#adam-zadruski'}
+   graph[1]['primaryImageOfPage']={'@type':'ImageObject','contentUrl':BASE+'/'+PHOTOS[MEDIA.HERO]['src'],'width':PHOTOS[MEDIA.HERO]['width'],'height':PHOTOS[MEDIA.HERO]['height']}
   robots='index, follow, max-image-preview:large' if production and index else 'noindex, follow'
   body=links(body).replace(' →','').replace(' ↗','')
   content=f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#0095cb"><link rel="canonical" href="{canonical}"><meta property="og:type" content="{'article' if kind=='article' else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}/assets/czyszczenie-wykladzin-biurowych-vlm-warszawa-centrum-proszop-2048x1152.webp"><meta property="og:locale" content="pl_PL"><link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/styles.css?v={VERSION}"><script src="/site-config.js?v={VERSION}" defer></script><script src="/app.js?v={VERSION}" defer></script><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')}</script></head><body>{partial('header.html')}<main id="main">{body}</main>{partial('footer.html')}{partial('gallery-dialog.html') if 'gallery-item' in body else ''}</body></html>'''
+  if path=='/' or path==HALLS.PATH or path.startswith('/doczyszczanie-posadzek-'):
+   content=content.replace('</head>',f'<link rel="stylesheet" href="/hale.css?v={VERSION}"></head>')
+  if path==HALLS.PATH:
+   content=content.replace(BASE+'/assets/czyszczenie-wykladzin-biurowych-vlm-warszawa-centrum-proszop-2048x1152.webp',BASE+'/assets/hale-garaze-magazyny/automat-myjacy-posadzke-hala-cleanvac.webp')
+   content=content.replace('<a href="/kontakt/#zapytanie">Zapytaj o wycenę</a>','<a href="#wycena">Zapytaj o wycenę</a>')
+  if path in [MEDIA.PATH,'/o-nas/','/pranie-tapicerki/']:
+   content=content.replace('</head>','<link rel="stylesheet" href="/media.css?v=20261207-pns-v1"></head>')
+  if path==MEDIA.PATH:
+   content=content.replace(BASE+'/assets/czyszczenie-wykladzin-biurowych-vlm-warszawa-centrum-proszop-2048x1152.webp',BASE+'/'+PHOTOS[MEDIA.HERO]['src'])
   target=out/'index.html' if path=='/' else (out/path.strip('/')/'index.html' if path.endswith('/') else out/path.lstrip('/'))
   target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)
   records.append({'path':path,'file':str(target.relative_to(out)),'title':title,'description':description,'kind':kind,'index':index})
  h,sch=homepage();emit('/','Pranie wykładzin VLM Warszawa i Piaseczno | ProSzop','Czyszczenie wykładzin VLM, tapicerki, dywanów i posadzek. Warszawa, Piaseczno i okolice. Zdjęcia realizacji, usługi premium i indywidualna wycena.',h,sch)
  for s in SERVICES:
   b,sch=service_page(s);emit('/'+s['slug']+'/',s['title'],s['description'],b,sch,label=s['h1'],kind='service')
+ b,sch=halls_page();emit(HALLS.PATH,HALLS.TITLE,HALLS.DESCRIPTION,b,sch,label='Mycie hal, garaży i magazynów',kind='service')
  emit('/cennik/','Cennik usług czyszczenia – wycena indywidualna | ProSzop','Sprawdź, co wpływa na koszt prania tapicerki, dywanów, wykładzin i czyszczenia posadzek. Indywidualna wycena ProSzop dla Warszawy i Piaseczna.',cennik(),label='Cennik')
  emit('/o-nas/','O ProSzop – zespół i zdjęcia realizacji od 2016 roku','Poznaj ProSzop i zobacz zdjęcia czyszczenia wykładzin, tapicerki i posadzek. Praca zespołu, technologia MI 39-23 oraz porównania przed i po.',about(),label='O nas i realizacje')
+ b,sch=media_page();emit(MEDIA.PATH,MEDIA.TITLE,MEDIA.DESCRIPTION,b,sch,label='ProSzop w PNŚ',kind='media')
  emit('/kontakt/','Kontakt i wycena czyszczenia | ProSzop','Skontaktuj się z ProSzop: 669 002 969, info@proszop.pl. Opisz usługę, miejscowość i zakres. Czyszczenie z dojazdem w Warszawie, Piasecznie i okolicach.',contact_page(),label='Kontakt')
  emit('/polityka-prywatnosci/','Polityka prywatności i cookies | ProSzop','Informacje o danych osobowych przy kontakcie z ProSzop, formularzu zapytania i ustawieniach opcjonalnych plików cookies.',privacy(),label='Polityka prywatności',index=False)
  emit('/blog/','Blog ProSzop – wykładziny VLM i pielęgnacja wnętrz','Poradniki ProSzop o czyszczeniu wykładzin, VLM, ekstrakcji i higienie wnętrz. Praktyczne odpowiedzi przed wyborem metody i zamówieniem usługi.',main_of(template('blog.html')),label='Blog',kind='blog')
@@ -234,6 +294,8 @@ def build(out,production=False):
   dest.write_text(f'<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url={e(new)}"><link rel="canonical" href="{BASE+e(new.split("#")[0])}"><title>Przeniesiono stronę | ProSzop</title></head><body><p>Ta strona ma nowy adres. <a href="{e(new)}">Przejdź do aktualnej strony ProSzop</a>.</p></body></html>')
  (out/'styles.css').write_text((SRC/'styles-base.css').read_text()+'\n'+(SRC/'styles-seo.css').read_text()+'\n.contact-small-heading{font-size:1.35rem;margin-bottom:18px}\n')
  (out/'app.js').write_text((SRC/'app.js').read_text())
+ shutil.copyfile(SRC/'styles-hale.css',out/'hale.css')
+ shutil.copyfile(SRC/'styles-media.css',out/'media.css')
  shutil.copyfile(SRC/'site-config.js',out/'site-config.js')
  entries=[r for r in records if r['index'] and r['path']!='/404.html']
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+BASE+r['path']+'</loc></url>\n' for r in entries)+'</urlset>\n')
@@ -252,7 +314,7 @@ def build(out,production=False):
  rules+=WP_TECH
  rules+=['# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.','# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.','<IfModule mod_headers.c>','  <FilesMatch "^(site-config\\.js)$">','    Header set Cache-Control "no-cache"','  </FilesMatch>','</IfModule>']
  (ROOT/'handoff/lh/.htaccess').write_text('\n'.join(rules)+'\n')
- print(json.dumps({'mode':'production' if production else 'preview','directory':str(out),'core_pages':10,'blog_pages':4,'html_content_pages':len(records),'redirects':len(REDIRECTS)},ensure_ascii=False))
+ print(json.dumps({'mode':'production' if production else 'preview','directory':str(out),'core_pages':12,'blog_pages':4,'html_content_pages':len(records),'redirects':len(REDIRECTS)},ensure_ascii=False))
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--out',default=str(ROOT/'dist'));p.add_argument('--production',action='store_true');args=p.parse_args();build(args.out,args.production)

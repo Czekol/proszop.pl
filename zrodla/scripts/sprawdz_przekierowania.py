@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test po wdrożeniu: czy stare adresy dają 301 na właściwe nowe (mapa z dokumentacja/redirects.csv).
+"""Test po wdrożeniu: czy stare adresy dają 301 na właściwe nowe (mapa z dokumentacja/PRZEKIEROWANIA.csv).
 Użycie:  python3 zrodla/scripts/sprawdz_przekierowania.py https://proszop.pl
 Zwraca kod 1, jeśli którykolwiek test nie przeszedł. Tylko biblioteka standardowa."""
 import csv, sys, http.client
@@ -12,7 +12,7 @@ def get(path):
     r = c.getresponse(); r.read(); h = dict(r.getheaders()); c.close(); return r.status, h
 def norm(loc):  # Location może być bezwzględny albo względny
     return loc[len(base):] if loc.startswith(base) else loc
-rows = list(csv.DictReader((Path(__file__).resolve().parents[2] / 'dokumentacja/redirects.csv').open(encoding='utf-8')))
+rows = list(csv.DictReader((Path(__file__).resolve().parents[2] / 'dokumentacja/PRZEKIEROWANIA.csv').open(encoding='utf-8')))
 fail = 0
 def check(label, ok, detail=''):
     global fail

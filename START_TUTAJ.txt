@@ -1,27 +1,19 @@
-PROSZOP — V3 SEO — 2 grudnia 2026
+PROSZOP — CAŁY PROJEKT, 7 GRUDNIA 2026
 
-Podgląd: https://proszop-projekt-2026.astute-ibex-9645.chatgpt.site
+To kompletna paczka. Nie trzeba łączyć wcześniejszego ZIP-a strony,
+garaży ani PNŚ. Wszystkie elementy są już połączone w jednej wersji.
 
-Zacznij od dokumentacja/INSTRUKCJA_DLA_BARTKA.md
-oraz dokumentacja/BRAKI_I_URUCHOMIENIE.md.
-Migracja ze starego WordPressa (backup, przekierowania, wdrożenie na LH): dokumentacja/MIGRACJA_WORDPRESS.md.
+strona/              — gotowa cała witryna HTML/CSS/JS, zdjęcia i fonty
+zrodla/              — pełne źródła i generator (Python, bez npm)
+uruchomienie_LH/     — kod PHP, przykład prywatnej konfiguracji, reguły Apache
+dokumentacja/       — aktualna instrukcja, mapa stron, zdjęcia i raport kontroli
+integracja_PNS/      — fragmenty pomocnicze do aktualizacji działającej witryny
 
-strona/ — pliki strony na docelową domenę, z kompletem grafik.
-uruchomienie_LH/ — osobno reguły przekierowań i kod PHP formularza.
-dokumentacja/ — instrukcja, mapa adresów, metadane, kontrola i wiadomość.
-zrodla/ — edytowalne źródła i generator (Python 3.12).
+Zacznij od dokumentacja/INSTRUKCJA_DLA_BARTKA.html lub wersji .md.
 
-Potwierdzone: wycena indywidualna; kontakt info@proszop.pl; tel. 669 002 969.
-Strona główna zachowuje wygląd zatwierdzonego projektu.
+Adam prosi o pozostawienie obecnej strony głównej bez zmian.
+Plik strona/index.html w paczce zachowuje ostatnią wersję projektu.
+Przy aktualizacji LH zachowaj bieżącą główną i ustawienia serwera,
+formularza oraz pomiaru — scal ewentualne zmiany wprowadzone już na LH.
 
-Przed przełączeniem domeny należy uzupełnić oznaczone treści, uruchomić
-formularz i sprawdzić odbiór wiadomości, uzupełnić mapę starych adresów
-oraz zachować dotychczasowe wpisy WordPressa. Tryb podglądu nie wysyła
-wiadomości: przygotowuje szkic e-mail. Identyfikatory GA4/Ads są puste.
-
-Nie kopiuj całej paczki do publicznego katalogu: konfiguracja formularza
-musi pozostać poza nim. Szczegóły znajdują się w instrukcji.
-Na wersji testowej ustaw noindex; katalog strona/ jest wersją docelową.
-Paczka nie zawiera haseł. Do logowania do LH skontaktuj się z Adamem po kod.
-
-SHA256SUMS.txt umożliwia kontrolę integralności zawartości.
+Foldery dokumentacja, zrodla i prywatna konfiguracja nie są do publikacji WWW.

@@ -61,9 +61,19 @@ def verify(dist,production):
  photo_data=json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']
  for p in photo_data:
   if hashlib.sha256((dist/p['src']).read_bytes()).hexdigest()!=p['sha256']:errors.append('Changed original photo '+p['file'])
- assert len([r for r in manifest if r['kind'] not in ['blog','article'] and r['path']!='/404.html'])==10
+ for p in json.loads((ROOT/'photos-hale-2026-12-05.json').read_text())['photos']:
+  if hashlib.sha256((dist/p['src']).read_bytes()).hexdigest()!=p['sha256']:errors.append('Changed supplied image '+p['src'])
+ new_photos=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
+ for p in new_photos:
+  if hashlib.sha256((dist/p['src']).read_bytes()).hexdigest()!=p['sha256']:errors.append('Changed supplied image '+p['src'])
+ # Explicit user requirement for this release: preserve home and shared dependencies.
+ baseline=json.loads((ROOT/'handoff/homepage-preservation-2026-12-07.json').read_text())
+ if hashlib.sha256((dist/'index.html').read_bytes()).hexdigest()!=baseline['production_home' if production else 'preview_home']:errors.append('Homepage differs from accepted version')
+ for file,expected in baseline['shared_files'].items():
+  if hashlib.sha256((dist/file).read_bytes()).hexdigest()!=expected:errors.append('Changed protected shared file '+file)
+ assert len([r for r in manifest if r['kind'] not in ['blog','article'] and r['path']!='/404.html'])==12
  assert len([r for r in manifest if r['kind'] in ['blog','article']])==4
- print(json.dumps({'mode':'production' if production else 'preview','pages':len(manifest),'service_pages':5,'verified_original_photos':len(photo_data),'errors':errors},ensure_ascii=False,indent=2))
+ print(json.dumps({'mode':'production' if production else 'preview','pages':len(manifest),'service_pages':6,'verified_original_photos':len(photo_data),'verified_halls_images':2,'verified_new_webp':len(new_photos),'homepage_and_shared_assets_unchanged':not any('Homepage' in s or 'protected' in s for s in errors),'errors':errors},ensure_ascii=False,indent=2))
  if errors:raise SystemExit(1)
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('directory',nargs='?',default=ROOT/'dist');parser.add_argument('--production',action='store_true');args=parser.parse_args();verify(Path(args.directory),args.production)

@@ -1,4 +1,4 @@
-# Migracja proszop.pl: WordPress -> V3 (strona statyczna)
+# Migracja proszop.pl: WordPress -> nowa strona statyczna (paczka z 2026-12-07)
 
 Stan starej strony sprawdzony 2026-12-05: WordPress + Yoast, Apache, 49 adresów w sitemapie (45 stron + 4 wpisy bloga).
 Hosting LH.pl: strona leży w `/public_html/proszop.pl/` (obok `sklep-proszop.pl` i `sklep`, których **nie ruszamy**).
@@ -19,16 +19,20 @@ Zapasowo: panel hostingu -> pełna kopia konta, albo FTP całego katalogu + eksp
 Uwaga: darmowa wersja wtyczki ma limit **importu** (zwykle 512 MB), a paczka ma ok. 994 MB, więc łatwy powrót z paczki może nie przejść.
 Dlatego przy wdrożeniu **przenosimy**, a nie kasujemy stare pliki (rozdział 2). Poczta nie jest objęta backupem strony.
 
+Nowa paczka (2026-12-07) ma 16 stron treści. Doszły `/mycie-hal-garazy-magazynow/` i `/proszop-w-pytaniu-na-sniadanie/`.
+Stary WordPress nie miał takich adresów, więc nie wymagają przekierowań (i nic nie przekierowujemy na nie ani z nich). Strona główna
+(`strona/index.html`) zostaje taka, jak w paczce: Adam prosi o brak zmian na głównej.
+
 ## 2. Wdrożenie na LH (kolejność)
 
 1. W `/public_html/proszop.pl/` utwórz folder `_wp_stary` i **przenieś** do niego stare pliki WordPressa z katalogu głównego:
    `wp-admin`, `wp-includes`, `wp-config.php`, `index.php`, `xmlrpc.php`, pozostałe `wp-*.php` i stary `.htaccess`.
 2. **Zostaw `wp-content/uploads/`** (obrazki i PDF-y, np. `Regulamin-ProSzop.pdf`, linkowane z zewnątrz). Reguły `.htaccess` nie dotykają uploads.
-3. Wgraj **zawartość folderu `strona/`** (z `index.html`, `assets/`, podkatalogami stron, `robots.txt`, `sitemap.xml`, `404.html` itd.)
+3. Wgraj **zawartość folderu `strona/`** (z `index.html`, `assets/`, podkatalogami stron, `hale.css`, `media.css`, `robots.txt`, `sitemap.xml`, `404.html` itd.)
    do `/public_html/proszop.pl/`.
 4. Wgraj **`uruchomienie_LH/.htaccess`** jako `/public_html/proszop.pl/.htaccess` (Mac: pokaż ukryte pliki `Cmd+Shift+.`).
 5. **Nie wgrywaj** do publicznego katalogu: `dokumentacja/`, `zrodla/`, `START_TUTAJ.txt`, `SHA256SUMS.txt`, `.git`,
-   ani `uruchomienie_LH/api` i `proszop-private/` (formularz PHP działa dopiero po konfiguracji, patrz `INSTRUKCJA_DLA_BARTKA.md`;
+   `integracja_PNS/` (fragmenty pomocnicze, niepotrzebne przy pełnej podmianie), ani `uruchomienie_LH/api` i `proszop-private/` (formularz PHP działa dopiero po konfiguracji, patrz `INSTRUKCJA_DLA_BARTKA.md`;
    do tego czasu `formEndpoint: null`, a formularz przygotowuje szkic e-maila).
 6. Test: `python3 zrodla/scripts/sprawdz_przekierowania.py https://proszop.pl`. Wszystkie linie muszą mieć `OK`.
    Do tego otwórz kilka starych adresów w oknie incognito.
@@ -48,12 +52,12 @@ Dlatego przy wdrożeniu **przenosimy**, a nie kasujemy stare pliki (rozdział 2)
 
 ## 4. Mapa przekierowań (301)
 
-Plik źródłowy: `dokumentacja/redirects.csv` (51 pozycji: 43 adresy starego WordPressa i 8 adresów wcześniejszego projektu).
+Plik źródłowy: `dokumentacja/PRZEKIEROWANIA.csv` (51 pozycji: 43 adresy starego WordPressa i 8 adresów wcześniejszego projektu).
 Reguły generuje `zrodla/scripts/build.py` (lista `REDIRECTS`) do `zrodla/handoff/lh/.htaccess`, a stąd do `uruchomienie_LH/.htaccess`.
 Build tworzy też strony-zapasówki (meta refresh) w `strona/` na wypadek, gdyby `.htaccess` nie działał.
 Adresy z końcowym `/` i bez niego działają tak samo.
 
-**Adresy, które istnieją w V3 pod tą samą ścieżką (bez przekierowania):** `/`, `/o-nas/`, `/kontakt/`, `/cennik/`, `/blog/`, `/pranie-tapicerki/`.
+**Adresy, które istnieją w nowej wersji pod tą samą ścieżką (bez przekierowania):** `/`, `/o-nas/`, `/kontakt/`, `/cennik/`, `/blog/`, `/pranie-tapicerki/`.
 
 | Stary adres (WordPress) | Nowy adres | Uwagi |
 |---|---|---|
