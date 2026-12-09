@@ -1,9 +1,9 @@
 {
   "source_commit": "f14c6c4006d4c64ac558618322f43eb26c3a4022",
-  "preview_home": "51d253e59e6935562d2c5fa11d167760bf266c0e51f0e1e8db3490fda6a14561",
-  "production_home": "784f7be04c83ad7932df226c5ffbd4350ede16ca329568c9fbd68cc3e4df84f8",
+  "preview_home": "104519a80e42920e66f19e66a052b6e12e80f68c8e34a36df0b0f69fb1df4d01",
+  "production_home": "5d5a48ea60ed08421fa53f9cd8969e34c0d972a0f04bab56c62ff3efb0e5acc3",
   "shared_files": {
-    "styles.css": "f2a4246eb7230d17f822a6acc7a69731b76ae3b6f2aa46a28f086a6618c222ab",
+    "styles.css": "a04167953dda265383898c7e9dfa7d65ca918f9a218d6cbbfb06ca4769ac918c",
     "app.js": "71b8043929c25ade17f7e432de15897336281b9b9ce0d85dc367195d7d7cf7ae",
     "site-config.js": "ca11c7725e7ba44927ac3dbc969ae6b9e2554ff797a4918a9b712536c9b6d6e1",
     "hale.css": "44665c8ed31582c471b6d4cd6227fb537aad8804831d082b0c0609d78e4c7789",
@@ -50,5 +50,5 @@
     "assets/hale-garaze-magazyny/automat-myjacy-posadzke-hala-cleanvac.webp": "2ba5c38e5d6c6d1a5c8e88e20233369c88c8afbcdcac41006d751ea264c686d7",
     "assets/hale-garaze-magazyny/zbieranie-brudnej-wody-z-posadzki.webp": "a1984964dc97a6c5c32d5eab23528beddffbc7ce04dd90845aa1f2aa3fd2dd53"
   },
-  "note_2026_12_09": "Zaktualizowano po dodaniu srcset/sizes, preload hero i nowych faviconow (optymalizacja obrazow). Poza tym strona glowna bez zmian tresci."
+  "note_2026_12_09": "Zaktualizowano po optymalizacji obrazow (srcset/sizes, preload, favicony) i czcionek (WOFF2, preload). Tresc strony bez zmian."
 }

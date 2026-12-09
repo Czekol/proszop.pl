@@ -13,7 +13,7 @@ HALLS=importlib.util.module_from_spec(HALLS_SPEC); HALLS_SPEC.loader.exec_module
 MEDIA_SPEC=importlib.util.spec_from_file_location('media',SRC/'data/media.py')
 MEDIA=importlib.util.module_from_spec(MEDIA_SPEC); MEDIA_SPEC.loader.exec_module(MEDIA)
 BASE='https://proszop.pl'
-VERSION='20261205-hale-v1'
+VERSION='20261209-perf-v1'
 PHOTOS={p['file']:p for p in json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']}
 NEW_PHOTOS=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
 PHOTOS.update({p['file']:p for p in NEW_PHOTOS})
@@ -272,6 +272,7 @@ def responsive_images(content,assets):
  content=content.replace('<link rel="icon" href="/assets/logo.png">','<link rel="icon" type="image/png" sizes="48x48" href="/assets/opt/favicon-48.png"><link rel="apple-touch-icon" href="/assets/opt/apple-touch-icon.png">')
  hero=re.search(r'<img [^>]*src="(/assets/[^"]+)" srcset="([^"]+)" sizes="([^"]+)"[^>]*fetchpriority="high"',content)
  if hero:content=content.replace('</head>',f'<link rel="preload" as="image" href="{hero.group(1)}" imagesrcset="{hero.group(2)}" imagesizes="{hero.group(3)}" fetchpriority="high"></head>',1)
+ content=content.replace('</head>','<link rel="preload" href="/assets/manrope-0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/manrope-4.woff2" as="font" type="font/woff2" crossorigin></head>',1)
  return content
 
 def build(out,production=False):

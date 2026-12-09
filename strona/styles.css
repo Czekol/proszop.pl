@@ -3,35 +3,35 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/manrope-0.ttf) format('truetype');
+  src: url(assets/manrope-0.woff2) format('woff2'), url(assets/manrope-0.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/manrope-1.ttf) format('truetype');
+  src: url(assets/manrope-1.woff2) format('woff2'), url(assets/manrope-1.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(assets/manrope-2.ttf) format('truetype');
+  src: url(assets/manrope-2.woff2) format('woff2'), url(assets/manrope-2.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/manrope-3.ttf) format('truetype');
+  src: url(assets/manrope-3.woff2) format('woff2'), url(assets/manrope-3.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(assets/manrope-4.ttf) format('truetype');
+  src: url(assets/manrope-4.woff2) format('woff2'), url(assets/manrope-4.ttf) format('truetype');
 }
 
 :root{--ink:#142936;--muted:#526571;--blue:#007eae;--blue-bright:#0097cc;--pale:#edf8fc;--line:#dce7ec;--white:#fff;--radius:16px;font-family:Manrope,Arial,sans-serif;color:var(--ink);font-size:16px;font-synthesis:none;scroll-behavior:smooth;scroll-padding-top:110px}
