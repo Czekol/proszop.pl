@@ -246,6 +246,34 @@ BLOCK=[]
 # Techniczne adresy WordPressa. wp-content/uploads/ zostaje bez zmian (obrazki i PDF-y z zewnetrznych linkow).
 WP_TECH=['# --- Techniczne adresy starego WordPressa ---',r'RewriteRule ^index\.php$ / [R=301,L]','RewriteCond %{QUERY_STRING} (^|&)s=','RewriteRule ^$ /? [R=301,L]',r'RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]','RewriteRule ^feed/?$ /blog/ [R=301,L]','RewriteRule ^comments/feed/?$ - [G,L]','RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]',r'RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]','RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]']
 
+# Responsywne obrazy (dodane 2026-12-09): dla kazdego <img> z /assets/..., ktory ma warianty w assets/opt/ (scripts/optimize_images.py),
+# dopisujemy srcset i sizes. Oryginal zostaje w src jako zapas. Logo i ikony maja wlasne male pliki.
+IMG_RE=re.compile(r'<img ([^>]*?)src="(/assets/[^"]+\.(?:jpe?g|png|webp))"([^>]*)>')
+DEFAULT_SIZES='(max-width: 640px) 100vw, 620px'
+def responsive_images(content,assets):
+ cache={}
+ def variants(src):
+  rel=src[len('/assets/'):].rsplit('.',1)[0]
+  if rel not in cache:
+   d=assets/'opt'/Path(rel).parent;stem=Path(rel).name
+   found=[(int(m.group(1)),f'/assets/opt/{Path(rel).parent.as_posix()+"/" if Path(rel).parent.as_posix()!="." else ""}{f.name}') for f in (d.glob(stem+'-*.webp') if d.is_dir() else []) for m in [re.fullmatch(re.escape(stem)+r'-(\d+)\.webp',f.name)] if m]
+   cache[rel]=sorted(found)
+  return cache[rel]
+ def fix(m):
+  before,src,after=m.group(1),m.group(2),m.group(3)
+  if 'srcset=' in before+after:return m.group(0)
+  v=variants(src)
+  if not v:return m.group(0)
+  w=re.search(r'width="(\d+)"',before+after)
+  sizes='92px' if src=='/assets/logo.png' else '52px' if src=='/assets/adam.jpg' and w and int(w.group(1))<=64 else DEFAULT_SIZES
+  srcset=', '.join(f'{u} {n}w' for n,u in v)
+  return f'<img {before}src="{src}" srcset="{srcset}" sizes="{sizes}"{after}>'
+ content=IMG_RE.sub(fix,content)
+ content=content.replace('<link rel="icon" href="/assets/logo.png">','<link rel="icon" type="image/png" sizes="48x48" href="/assets/opt/favicon-48.png"><link rel="apple-touch-icon" href="/assets/opt/apple-touch-icon.png">')
+ hero=re.search(r'<img [^>]*src="(/assets/[^"]+)" srcset="([^"]+)" sizes="([^"]+)"[^>]*fetchpriority="high"',content)
+ if hero:content=content.replace('</head>',f'<link rel="preload" as="image" href="{hero.group(1)}" imagesrcset="{hero.group(2)}" imagesizes="{hero.group(3)}" fetchpriority="high"></head>',1)
+ return content
+
 def build(out,production=False):
  out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
  asset_source = ROOT/'dist/assets'
@@ -282,6 +310,7 @@ def build(out,production=False):
    content=content.replace('</head>','<link rel="stylesheet" href="/media.css?v=20261207-pns-v1"></head>')
   if path==MEDIA.PATH:
    content=content.replace(BASE+'/assets/czyszczenie-wykladzin-biurowych-vlm-warszawa-centrum-proszop-2048x1152.webp',BASE+'/'+PHOTOS[MEDIA.HERO]['src'])
+  content=responsive_images(content,out/'assets')
   target=out/'index.html' if path=='/' else (out/path.strip('/')/'index.html' if path.endswith('/') else out/path.lstrip('/'))
   target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)
   records.append({'path':path,'file':str(target.relative_to(out)),'title':title,'description':description,'kind':kind,'index':index})

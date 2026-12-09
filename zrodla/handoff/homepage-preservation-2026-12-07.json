@@ -1,7 +1,7 @@
 {
   "source_commit": "f14c6c4006d4c64ac558618322f43eb26c3a4022",
-  "preview_home": "a27cbe161c92a13b318e6a750665577ec4f5dff9daea4bd235958665d0117aec",
-  "production_home": "d21e2451f164934a3cfaa77efe5bf22d237f0665cc15aa15361a9593cc6e40e5",
+  "preview_home": "51d253e59e6935562d2c5fa11d167760bf266c0e51f0e1e8db3490fda6a14561",
+  "production_home": "784f7be04c83ad7932df226c5ffbd4350ede16ca329568c9fbd68cc3e4df84f8",
   "shared_files": {
     "styles.css": "f2a4246eb7230d17f822a6acc7a69731b76ae3b6f2aa46a28f086a6618c222ab",
     "app.js": "71b8043929c25ade17f7e432de15897336281b9b9ce0d85dc367195d7d7cf7ae",
@@ -49,5 +49,6 @@
     "assets/realizacje/czyszczenie-tapicerki-detal-tkaniny-proszop.jpg": "d70d36948f0547056b5792082009bd330e9ec597abd8b434c8af255a995f9076",
     "assets/hale-garaze-magazyny/automat-myjacy-posadzke-hala-cleanvac.webp": "2ba5c38e5d6c6d1a5c8e88e20233369c88c8afbcdcac41006d751ea264c686d7",
     "assets/hale-garaze-magazyny/zbieranie-brudnej-wody-z-posadzki.webp": "a1984964dc97a6c5c32d5eab23528beddffbc7ce04dd90845aa1f2aa3fd2dd53"
-  }
+  },
+  "note_2026_12_09": "Zaktualizowano po dodaniu srcset/sizes, preload hero i nowych faviconow (optymalizacja obrazow). Poza tym strona glowna bez zmian tresci."
 }

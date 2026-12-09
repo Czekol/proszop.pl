@@ -25,9 +25,9 @@ Wszystkie testowane strony: Best Practices 100, CLS ok. 0, brak błędów JS i b
 - Spójne linkowanie z menu i stopki: każda strona oferty ma linki z 16 stron. Sitemap i robots.txt są poprawne.
 
 ## Wydajność, od największego zysku
-1. **Obrazy są za duże (największy problem).** Zdjęcia mają 2048 px szerokości, a na telefonie wyświetlają się w 350 px; brak `srcset`. Lighthouse szacuje oszczędność 1,8 MB na głównej. Zdjęcie w hero (LCP) waży 293 KB. Próbna konwersja do WebP w 800 px daje ok. 20-50 KB zamiast 290-410 KB. Wszystkie 31 JPG: 11,3 MB, po konwersji ok. 1,7 MB.
+1. **Obrazy są za duże (największy problem).** **Naprawione 2026-12-09:** `scripts/optimize_images.py` generuje WebP w szerokościach 480/800/1200/1600 px do `strona/assets/opt/`, a `build.py` dopisuje `srcset` i `sizes` do każdego `<img>` oraz `preload` dla zdjęcia hero. Oryginały zostały bez zmian (lightbox i dane strukturalne dalej ich używają). Zmierzone ładowanie obrazów na stronie głównej: desktop 5377 KB → 609 KB, telefon (3x) 4127 KB → 877 KB. Opis problemu sprzed zmiany: Zdjęcia mają 2048 px szerokości, a na telefonie wyświetlają się w 350 px; brak `srcset`. Lighthouse szacuje oszczędność 1,8 MB na głównej. Zdjęcie w hero (LCP) waży 293 KB. Próbna konwersja do WebP w 800 px daje ok. 20-50 KB zamiast 290-410 KB. Wszystkie 31 JPG: 11,3 MB, po konwersji ok. 1,7 MB.
 2. **Brak cache i kompresji w `.htaccess`.** Nie ma `mod_deflate` ani `Cache-Control`/`Expires`. Jeśli LH tego nie ustawia domyślnie, każda wizyta pobiera wszystko od nowa (Lighthouse: "cache" 2,3 MB na głównej). **Naprawione 2026-12-09:** `.htaccess` ma teraz kompresję (`mod_deflate`) i `Cache-Control`: HTML `no-cache`, CSS/JS 1 dzień, obrazy i fonty 30 dni, `site-config.js` `no-cache`. Okresy są ostrożne, bo pliki nie mają hasha w nazwie (CSS/JS mają tylko ręczny `?v=`). Po wdrożeniu sprawdź nagłówki `content-encoding` i `cache-control` w DevTools.
-3. **Logo `logo.png` 122 KB (633x508)** wyświetla się w 70-89 px, jest na każdej stronie i służy też jako favicon. Wystarczy wersja ok. 180 px (ok. 10 KB WebP) oraz osobne favicon 32/180 px.
+3. **Naprawione 2026-12-09 (małe logo WebP 10 KB + osobny favicon 48 px i `apple-touch-icon`).** Opis sprzed zmiany: **Logo `logo.png` 122 KB (633x508)** wyświetla się w 70-89 px, jest na każdej stronie i służy też jako favicon. Wystarczy wersja ok. 180 px (ok. 10 KB WebP) oraz osobne favicon 32/180 px.
 4. **Fonty w TTF** (5 plików po ok. 42 KB, 4-5 ładowanych na każdej stronie, ok. 170-210 KB). Konwersja do WOFF2 z podzbiorem łacińskim (z polskimi znakami) i `preload` głównych odmian zmniejszy to kilkukrotnie. `font-display: swap` już jest.
 5. **CSS blokuje renderowanie:** `styles.css` (57 KB) plus osobno `hale.css` / `media.css`. Użyte jest 31-53% reguł. Po włączeniu kompresji i cache to niewielki problem (ok. 13 KB po gzip).
 
@@ -37,7 +37,7 @@ Wszystkie testowane strony: Best Practices 100, CLS ok. 0, brak błędów JS i b
 3. **Luki w słowach kluczowych.** Tapicerka ma tylko stronę dla Piaseczna, a stara strona miała "pranie kanap Warszawa" i "Ursynów". Dywany i materace to tylko sekcje w `/pranie-tapicerki/`. Osobne strony "Pranie tapicerki Warszawa" i "Pranie dywanów" mogłyby łapać dużo zapytań.
 4. **Wizytówka Google i opinie.** Brak linku do wizytówki Firmy w Google (`sameAs`) i do opinii. Dla lokalnego SEO to jeden z ważniejszych elementów. Nie dodawaj zmyślonych ocen ani `aggregateRating`.
 5. **Dane strukturalne do uzupełnienia:** LocalBusiness bez `geo`, `openingHoursSpecification`, `sameAs`, `priceRange`; BlogPosting bez `datePublished`/`dateModified`/`image` (Google ich oczekuje).
-6. **Metatagi:** brak `twitter:card`, `og:site_name`, `og:image:width/height/alt`, `apple-touch-icon` i `lastmod` w sitemap. Ten sam obraz OG na każdej stronie.
+6. **Metatagi:** brak `twitter:card`, `og:site_name`, `og:image:width/height/alt` i `lastmod` w sitemap. Ten sam obraz OG na każdej stronie.
 7. **Linkowanie wewnętrzne.** Artykuły blogowe mają po 2 linki przychodzące (lista bloga i główna). Dodaj kontekstowe linki ze stron usług do właściwych poradników i odwrotnie. Strona PNŚ ma 2 linki przychodzące. Anchor "Piaseczno" pojawia się 48 razy jako link do `/pranie-tapicerki/` (słaby sygnał tematyczny).
 8. **Wyszukiwarki:** po starcie dodaj `https://proszop.pl/sitemap.xml` w Google Search Console i Bing Webmaster Tools, sprawdź pokrycie indeksu i błędy 404 po migracji ze starego WordPressa.
 
@@ -47,4 +47,4 @@ Wszystkie testowane strony: Best Practices 100, CLS ok. 0, brak błędów JS i b
 
 ## Co zostało zrobione 2026-12-09
 - Wyłączona blokada indeksowania: `BLOCK=[]` w `zrodla/scripts/build.py`, przebudowany `.htaccess` (bez `X-Robots-Tag`). Strony oferty mają `index, follow`; polityka prywatności, 404 i strony-zapasówki przekierowań zostają `noindex`.
-- Nie zmieniano obrazów, CSS, fontów ani treści. Wymagałoby to też aktualizacji sum kontrolnych sprawdzanych przez `verify.py`.
+- Poza obrazami (propozycja 3) nie zmieniano CSS, fontów ani treści. Hash strony głównej w `zrodla/handoff/homepage-preservation-2026-12-07.json` zaktualizowano świadomie po dodaniu `srcset`; zdjęcia oryginalne i pliki wspólne mają dalej te same sumy.
