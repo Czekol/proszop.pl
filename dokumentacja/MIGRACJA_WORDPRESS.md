@@ -3,10 +3,10 @@
 Stan starej strony sprawdzony 2026-12-05: WordPress + Yoast, Apache, 49 adresów w sitemapie (45 stron + 4 wpisy bloga).
 Hosting LH.pl: strona leży w `/public_html/proszop.pl/` (obok `sklep-proszop.pl` i `sklep`, których **nie ruszamy**).
 
-> **STATUS: indeksowanie zablokowane.** Zrobione nagłówkiem `X-Robots-Tag: noindex, follow` w `uruchomienie_LH/.htaccess`
-> (blok "BLOKADA INDEKSOWANIA" na górze). Strony HTML i `robots.txt` w `strona/` są produkcyjne (`index, follow`, `Allow: /`),
-> więc samo zdjęcie nagłówka odblokowuje wszystko. Zgodnie z instrukcją V3 nie blokujemy `robots.txt`, żeby robot mógł odczytać noindex.
-> **Uwaga:** wgranie tych plików na serwer zablokuje też indeksowanie dzisiejszej, działającej strony.
+> **STATUS (2026-12-09): indeksowanie włączone.** Blokada `X-Robots-Tag` została zdjęta (`BLOCK=[]` w `build.py`). Strony oferty mają `index, follow`,
+> `robots.txt` pozwala na wszystko i podaje sitemapę; `noindex` zostaje tylko na polityce prywatności, 404 i stronach-zapasówkach przekierowań.
+> **Przed wgraniem uzupełnij lub usuń widoczne `[DO UZUPEŁNIENIA]`**, bo po wdrożeniu zostaną zaindeksowane. Audyt wydajności i SEO: `AUDYT_WYDAJNOSC_SEO_2026-12-09.md`.
+> Chcąc znów zablokować indeksowanie na czas testów, wpisz w `build.py` listę linii nagłówka (opis przy `BLOCK`) i przebuduj.
 
 ## 1. Backup starego WordPressa (przed czymkolwiek)
 
@@ -40,15 +40,13 @@ Stary WordPress nie miał takich adresów, więc nie wymagają przekierowań (i 
 
 **Powrót:** skasuj nowe pliki, przenieś zawartość `_wp_stary` z powrotem do katalogu głównego. Baza nie została ruszona.
 
-## 3. Start indeksowania (dopiero po poprawkach)
+## 3. Start indeksowania
 
-1. W `uruchomienie_LH/.htaccess` usuń blok od `# >>> BLOKADA INDEKSOWANIA` do `# <<< KONIEC BLOKADY INDEKSOWANIA`.
-   W `zrodla/scripts/build.py` ustaw `BLOCK=[]`, żeby kolejny build nie przywrócił blokady, i zbuduj ponownie
-   (`python3 scripts/build.py --production --out ../strona`, potem `python3 scripts/verify.py ../strona --production`).
-2. Uzupełnij widoczne oznaczenia `[DO UZUPEŁNIENIA]` (5 podstron: posadzki Piaseczno i Warszawa, tapicerka, wykładziny Piaseczno,
-   polityka prywatności) albo usuń niepotrzebne bloki. Lista braków: `BRAKI_I_URUCHOMIENIE.md`.
-3. Search Console: dodaj `https://proszop.pl/sitemap.xml`, usuń stare mapy witryny, poproś o zaindeksowanie strony głównej.
-4. Przez 2-4 tygodnie obserwuj w Search Console błędy 404 i spadki. Przekierowania zostaw na stałe (min. rok).
+Indeksowanie jest już włączone w paczce (patrz status na górze). Po wdrożeniu:
+1. Uzupełnij widoczne `[DO UZUPEŁNIENIA]` (posadzki Piaseczno i Warszawa, tapicerka, wykładziny Piaseczno) albo usuń niepotrzebne bloki.
+   Lista: `MIEJSCA_DO_UZUPELNIENIA.csv`. Polityka prywatności ma osobne oznaczenia (strona jest noindex).
+2. Search Console: dodaj `https://proszop.pl/sitemap.xml`, usuń stare mapy witryny, poproś o zaindeksowanie strony głównej.
+3. Przez 2-4 tygodnie obserwuj w Search Console błędy 404 i spadki. Przekierowania zostaw na stałe (min. rok).
 
 ## 4. Mapa przekierowań (301)
 

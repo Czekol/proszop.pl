@@ -30,7 +30,7 @@ Podstrona hal, garaży i magazynów jest w całości w `strona/mycie-hal-garazy-
 
 Na pustym środowisku testowym można wgrać całą zawartość `strona/`. Na istniejącym proszop.pl scal zmiany z aktualnymi plikami, zgodnie z ustaleniem powyżej. Nie publikuj folderów źródeł, dokumentacji ani prywatnej konfiguracji.
 
-Reguły `uruchomienie_LH/.htaccess` zawierają DirectoryIndex, stronę 404, 51 mapowań 301 (43 stare adresy WordPressa i 8 adresów wcześniejszego projektu), reguły techniczne WordPressa oraz tymczasową blokadę indeksowania (nagłówek `X-Robots-Tag`, do zdjęcia przy starcie; patrz `MIGRACJA_WORDPRESS.md`). Złącz je z bieżącą konfiguracją, zamiast nadpisywać ją w całości. Nie usuwaj istniejących artykułów i adresów tylko dlatego, że nie ma ich w projekcie — paczka zawiera projekt strony, a nie kopię całego konta hostingowego.
+Reguły `uruchomienie_LH/.htaccess` zawierają DirectoryIndex, stronę 404, 51 mapowań 301 (43 stare adresy WordPressa i 8 adresów wcześniejszego projektu), reguły techniczne WordPressa. Blokada indeksowania jest zdjęta (patrz `MIGRACJA_WORDPRESS.md`). Złącz je z bieżącą konfiguracją, zamiast nadpisywać ją w całości. Nie usuwaj istniejących artykułów i adresów tylko dlatego, że nie ma ich w projekcie — paczka zawiera projekt strony, a nie kopię całego konta hostingowego.
 
 ## Podstrony, zdjęcia i SEO
 

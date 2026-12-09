@@ -228,7 +228,9 @@ REDIRECTS+=[
 ('/ozonowanie-gora-kalwaria/','/#ozonowanie','Stary adres WordPressa: strona lokalna'),
 ]
 # Tymczasowa blokada indeksowania na czas poprawek. USUN caly blok przy starcie strony (dokumentacja/MIGRACJA_WORDPRESS.md).
-BLOCK=['# >>> BLOKADA INDEKSOWANIA (tymczasowa): usun ten blok przy starcie strony <<<','<IfModule mod_headers.c>','Header always set X-Robots-Tag "noindex, follow"','</IfModule>','# <<< KONIEC BLOKADY INDEKSOWANIA <<<','']
+# Blokada indeksowania wylaczona (2026-12-09). Aby ja przywrocic na czas testow, wpisz tu liste linii z naglowkiem:
+# ['<IfModule mod_headers.c>','Header always set X-Robots-Tag "noindex, follow"','</IfModule>','']
+BLOCK=[]
 # Techniczne adresy WordPressa. wp-content/uploads/ zostaje bez zmian (obrazki i PDF-y z zewnetrznych linkow).
 WP_TECH=['# --- Techniczne adresy starego WordPressa ---',r'RewriteRule ^index\.php$ / [R=301,L]','RewriteCond %{QUERY_STRING} (^|&)s=','RewriteRule ^$ /? [R=301,L]',r'RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]','RewriteRule ^feed/?$ /blog/ [R=301,L]','RewriteRule ^comments/feed/?$ - [G,L]','RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]',r'RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]','RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]']
 
