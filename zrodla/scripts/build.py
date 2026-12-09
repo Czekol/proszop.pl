@@ -13,7 +13,7 @@ HALLS=importlib.util.module_from_spec(HALLS_SPEC); HALLS_SPEC.loader.exec_module
 MEDIA_SPEC=importlib.util.spec_from_file_location('media',SRC/'data/media.py')
 MEDIA=importlib.util.module_from_spec(MEDIA_SPEC); MEDIA_SPEC.loader.exec_module(MEDIA)
 BASE='https://proszop.pl'
-VERSION='20261209-perf-v2'
+VERSION='20261209-perf-v3'
 PHOTOS={p['file']:p for p in json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']}
 NEW_PHOTOS=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
 PHOTOS.update({p['file']:p for p in NEW_PHOTOS})
@@ -94,6 +94,7 @@ def service_page(s):
  body+='</section>'
  if kind=='posadzki':body+='<div class="container"><aside class="halls-service-link"><h2>Planujesz mycie garażu, hali lub magazynu?</h2><p>Poznaj osobny zakres dla dużych powierzchni: przygotowanie obiektu, organizacja ruchu i mycie etapami.</p><a class="text-link" href="/mycie-hal-garazy-magazynow/">Maszynowe mycie hal, garaży i magazynów</a></aside></div>'
  if kind=='tapicerka':body+='''<div class="container"><aside class="pns-service-link"><p class="eyebrow">PROSZOP W MEDIACH</p><h2>O tapicerce i materacach również w TVP2.</h2><p>Adam Zadruski występował w „Pytaniu na Śniadanie”, w materiałach o czyszczeniu kanap i materacy. Zobacz kadry z programu oraz zdjęcia ze studia.</p><a class="text-link" href="/proszop-w-pytaniu-na-sniadanie/">Zobacz ProSzop w PNŚ</a></aside></div>'''
+ body+=related_reads('Przeczytaj też','SERVICE:'+kind,city)
  body+=faq_markup(s['faq'])+contact(kind,city)
  schema=[{'@type':'Service','@id':BASE+'/'+s['slug']+'/#service','name':s['h1'],'serviceType':s['h1'],'provider':{'@id':BASE+'/#firma'},'areaServed':{'@type':'City','name':city},'url':BASE+'/'+s['slug']+'/','description':s['lead']},faq_schema(s['faq'])]
  return body,schema
@@ -182,8 +183,8 @@ def privacy():
 </article>'''
 
 # Adres jak w wizytowce Google (spojnosc NAP, 2026-12-09). Adres siedziby spolki (ul. Postepu 25ZZI/2, Wola Mrokowska) zostaje w polityce prywatnosci.
-# Obszar dzialania wg mapy od klienta (2026-12-09). Gora Kalwaria celowo pominieta. Usun z listy miejscowosci, ktorych nie obslugujecie.
-AREA_SERVED=['Warszawa','Piaseczno','Lesznowola','Mroków','Nadarzyn','Raszyn','Konstancin-Jeziorna','Tarczyn','Wólka Kosowska','Zalesie Górne','Złotokłos','Mysiadło','Józefosław','Nowa Iwiczna','Zamienie','Zabieniec','Gołków','Młochów','Prażmów','Krępa','Baniocha']
+# Obszar dzialania wg drugiej mapy od klienta (2026-12-09, wiekszy okrag: do Grojca na poludniu i Chynowa na wschodzie). Gora Kalwaria celowo pominieta. Usun z listy miejscowosci, ktorych nie obslugujecie.
+AREA_SERVED=['Warszawa','Piaseczno','Lesznowola','Mroków','Nadarzyn','Raszyn','Konstancin-Jeziorna','Tarczyn','Wólka Kosowska','Zalesie Górne','Złotokłos','Mysiadło','Józefosław','Nowa Iwiczna','Zamienie','Zabieniec','Gołków','Młochów','Prażmów','Krępa','Baniocha','Janki','Chynów','Worów','Słomczyn','Grójec']
 BUSINESS={'@type':'LocalBusiness','@id':BASE+'/#firma','name':'ProSzop — Ekspert w Czyszczeniu','legalName':'PROSZOP sp. z o.o.','url':BASE+'/','telephone':'+48669002969','email':'info@proszop.pl','image':BASE+'/assets/logo.png','address':{'@type':'PostalAddress','streetAddress':'ul. Powstańców Warszawy 11A','postalCode':'05-500','addressLocality':'Piaseczno','addressCountry':'PL'},'areaServed':[{'@type':'City','name':n} for n in AREA_SERVED]}
 ARTICLES=[('blog-vlm-biuro-hotel.html','/blog/jak-zaplanowac-czyszczenie-vlm/','Czyszczenie VLM w biurze i hotelu – plan prac | ProSzop','Jak zaplanować czyszczenie wykładziny VLM? Podział na strefy, przygotowanie obiektu, dobór metody i odbiór pracy. Poradnik ProSzop.'),('blog-vlm-czy-ekstrakcja.html','/blog/vlm-czy-ekstrakcja/','VLM czy ekstrakcja? Dobór metody czyszczenia | ProSzop','VLM, ekstrakcja i metody łączone: jak dobieramy czyszczenie do wykładziny, jej stanu i zaleceń producenta. Poradnik ProSzop.'),('blog-ozonowanie-alergeny.html','/blog/ozonowanie-zamglawianie-alergeny/','Ozonowanie, zamgławianie i alergeny – poradnik | ProSzop','Czym różnią się czyszczenie, zamgławianie i ozonowanie? Poznaj zakres działań przy zapachach i alergenach oraz ograniczenia tych metod.')]
 REDIRECTS=[
@@ -312,6 +313,30 @@ def lastmod(path,production):
   if production:db[path]=cur;f.write_text(json.dumps(db,indent=1,sort_keys=True,ensure_ascii=False)+'\n')
  return '<lastmod>'+cur['date']+'</lastmod>'
 
+# Linkowanie wewnetrzne (2026-12-09): artykuly <-> strony uslug. Opisowe anchory, bez "kliknij tutaj".
+ART_PLAN=('/blog/jak-zaplanowac-czyszczenie-vlm/','Jak zaplanować czyszczenie VLM w biurze lub hotelu','Podział na strefy, godziny pracy i przygotowanie obiektu.')
+ART_METHOD=('/blog/vlm-czy-ekstrakcja/','VLM, ekstrakcja czy metoda łączona?','Jak dobrać metodę do rodzaju wykładziny i stopnia zabrudzenia.')
+ART_OZONE=('/blog/ozonowanie-zamglawianie-alergeny/','Ozonowanie, zamgławianie i alergeny. Co warto rozróżnić?','Kiedy sam zapach lub alergeny wymagają osobnego zabiegu, a kiedy wystarczy dobre pranie.')
+SVC_WYK=[('/pranie-wykladzin-warszawa/','Czyszczenie wykładzin w Warszawie'),('/pranie-wykladzin-piaseczno/','Pranie wykładzin w Piasecznie')]
+ARTICLE_LINKS={
+ '/blog/jak-zaplanowac-czyszczenie-vlm/':(SVC_WYK,[ART_METHOD]),
+ '/blog/vlm-czy-ekstrakcja/':(SVC_WYK,[ART_PLAN]),
+ '/blog/ozonowanie-zamglawianie-alergeny/':([('/pranie-tapicerki/','Pranie tapicerki, dywanów i materacy w Piasecznie'),('/#ozonowanie','Ozonowanie i zamgławianie')],[]),
+}
+def related_list(title,items):
+ return f'<aside class="related-links"><h2>{title}</h2><ul>'+''.join(f'<li><a href="{u}">{e(t)}</a><span>{e(d)}</span></li>' for u,t,d in items)+'</ul></aside>'
+def related_reads(title,reads,city=None):
+ """Artykuly: reads to lista (url,tytul,opis). Strony uslug: reads='SERVICE:<rodzaj>' i city."""
+ if isinstance(reads,str):
+  kind=reads.split(':',1)[1]
+  if kind=='posadzki':
+   slug,where=('pranie-wykladzin-piaseczno','Piasecznie') if city=='Piaseczno' else ('pranie-wykladzin-warszawa','Warszawie')
+   items=[(f'/{slug}/',f'Pranie wykładzin VLM w {where}','Czyszczenie niskowilgotnościowe dla biur, hoteli i obiektów.')]
+   return '<div class="container">'+related_list('Czyścisz też wykładziny?',items)+'</div>'
+  items={'tapicerka':[ART_OZONE],'wykladziny':[ART_METHOD,ART_PLAN]}[kind]
+  return '<div class="container">'+related_list(title,items)+'</div>'
+ return related_list(title,reads) if reads else ''
+
 def build(out,production=False):
  out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
  asset_source = ROOT/'dist/assets'
@@ -366,7 +391,8 @@ def build(out,production=False):
  emit('/blog/','Blog ProSzop – wykładziny VLM i pielęgnacja wnętrz','Poradniki ProSzop o czyszczeniu wykładzin, VLM, ekstrakcji i higienie wnętrz. Praktyczne odpowiedzi przed wyborem metody i zamówieniem usługi.',main_of(template('blog.html')),label='Blog',kind='blog')
  for file,path,title,desc in ARTICLES:
   body=main_of(template(file));h1=clean(re.search('<h1[^>]*>(.*?)</h1>',body,re.S)[1])
-  body+='<section class="section container"><p class="eyebrow">OD PORADY DO USŁUGI</p><div class="related-services"><a href="/pranie-wykladzin-warszawa/">Czyszczenie wykładzin w Warszawie</a><a href="/pranie-wykladzin-piaseczno/">Pranie wykładzin w Piasecznie</a><a href="/kontakt/">Zapytaj o swój zakres</a></div></section>'
+  svc,reads=ARTICLE_LINKS[path]
+  body+='<section class="section container"><p class="eyebrow">OD PORADY DO USŁUGI</p><div class="related-services">'+''.join(f'<a href="{u}">{e(t)}</a>' for u,t in svc)+'<a href="/kontakt/">Zapytaj o swój zakres</a></div>'+related_reads('Przeczytaj też',reads)+'</section>'
   emit(path,title,desc,body,[{'@type':'BlogPosting','headline':h1,'author':{'@id':BASE+'/#firma'},'publisher':{'@id':BASE+'/#firma'},'mainEntityOfPage':{'@id':BASE+path+'#page'},'inLanguage':'pl-PL'}],label=h1,kind='article')
  emit('/404.html','Nie znaleziono strony | ProSzop','Przejdź do oferty ProSzop lub skontaktuj się z nami, aby znaleźć usługę czyszczenia.',page_hero('Nie znaleziono strony','Tego adresu<br>już tutaj nie ma.','Wybierz usługę z menu lub wróć na stronę główną.')+'<div class="container section not-found"><a class="button primary" href="/">Wróć na stronę główną</a> <a class="button secondary" href="/kontakt/">Skontaktuj się z nami</a></div>',index=False)
  # Keep legacy links usable in the preview; LH sends server-side 301 via supplied .htaccess.
