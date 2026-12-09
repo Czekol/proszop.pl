@@ -1,7 +1,7 @@
 {
   "source_commit": "f14c6c4006d4c64ac558618322f43eb26c3a4022",
-  "preview_home": "6ce4d0dd8c8e3480438b6886ebab1bdd94fa9c66d4b80ac0332dcc7835292fc9",
-  "production_home": "4d335ccf48005c88747645dea1a515e29604b76977e3eb6bbdabcce0adf322c9",
+  "preview_home": "805a3eb534b677b036dd6ac087d8bac5acdfdbb1cb4bb0ee2a7d00a3938766d9",
+  "production_home": "c1fc23327a6db965f390614352af1c5a62640150f9ba1132479e6b18249211f8",
   "shared_files": {
     "styles.css": "a710e9e76dd0b933df9ab8eb0c59d007f11fe67d9d42ab3eb82ca27fabd8a918",
     "app.js": "71b8043929c25ade17f7e432de15897336281b9b9ce0d85dc367195d7d7cf7ae",
@@ -50,5 +50,5 @@
     "assets/hale-garaze-magazyny/automat-myjacy-posadzke-hala-cleanvac.webp": "2ba5c38e5d6c6d1a5c8e88e20233369c88c8afbcdcac41006d751ea264c686d7",
     "assets/hale-garaze-magazyny/zbieranie-brudnej-wody-z-posadzki.webp": "a1984964dc97a6c5c32d5eab23528beddffbc7ce04dd90845aa1f2aa3fd2dd53"
   },
-  "note_2026_12_09": "Zaktualizowano po optymalizacji obrazow i czcionek oraz po przyciemnieniu --blue (#007eae -> #00729f, kontrast WCAG AA). Tresc strony bez zmian. JSON-LD: adres jak w wizytowce Google i rozszerzony areaServed."
+  "note_2026_12_09": "Zaktualizowano po optymalizacji obrazow i czcionek oraz po przyciemnieniu --blue (#007eae -> #00729f, kontrast WCAG AA). Tresc strony bez zmian. JSON-LD: adres jak w wizytowce Google i rozszerzony areaServed. Metatagi spolecznosciowe (og:site_name, wymiary obrazu, twitter:card) i rozszerzony areaServed."
 }

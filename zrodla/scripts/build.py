@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible, dependency-free static build. Preview by default; --production for LH."""
 from pathlib import Path
-import argparse, csv, html, importlib.util, json, re, shutil
+import argparse, csv, datetime, hashlib, html, importlib.util, json, re, shutil
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src'
@@ -182,7 +182,9 @@ def privacy():
 </article>'''
 
 # Adres jak w wizytowce Google (spojnosc NAP, 2026-12-09). Adres siedziby spolki (ul. Postepu 25ZZI/2, Wola Mrokowska) zostaje w polityce prywatnosci.
-BUSINESS={'@type':'LocalBusiness','@id':BASE+'/#firma','name':'ProSzop — Ekspert w Czyszczeniu','legalName':'PROSZOP sp. z o.o.','url':BASE+'/','telephone':'+48669002969','email':'info@proszop.pl','image':BASE+'/assets/logo.png','address':{'@type':'PostalAddress','streetAddress':'ul. Powstańców Warszawy 11A','postalCode':'05-500','addressLocality':'Piaseczno','addressCountry':'PL'},'areaServed':[{'@type':'City','name':n} for n in ['Warszawa','Piaseczno','Lesznowola','Mroków','Nadarzyn','Raszyn','Konstancin-Jeziorna']]}
+# Obszar dzialania wg mapy od klienta (2026-12-09). Gora Kalwaria celowo pominieta. Usun z listy miejscowosci, ktorych nie obslugujecie.
+AREA_SERVED=['Warszawa','Piaseczno','Lesznowola','Mroków','Nadarzyn','Raszyn','Konstancin-Jeziorna','Tarczyn','Wólka Kosowska','Zalesie Górne','Złotokłos','Mysiadło','Józefosław','Nowa Iwiczna','Zamienie','Zabieniec','Gołków','Młochów','Prażmów','Krępa','Baniocha']
+BUSINESS={'@type':'LocalBusiness','@id':BASE+'/#firma','name':'ProSzop — Ekspert w Czyszczeniu','legalName':'PROSZOP sp. z o.o.','url':BASE+'/','telephone':'+48669002969','email':'info@proszop.pl','image':BASE+'/assets/logo.png','address':{'@type':'PostalAddress','streetAddress':'ul. Powstańców Warszawy 11A','postalCode':'05-500','addressLocality':'Piaseczno','addressCountry':'PL'},'areaServed':[{'@type':'City','name':n} for n in AREA_SERVED]}
 ARTICLES=[('blog-vlm-biuro-hotel.html','/blog/jak-zaplanowac-czyszczenie-vlm/','Czyszczenie VLM w biurze i hotelu – plan prac | ProSzop','Jak zaplanować czyszczenie wykładziny VLM? Podział na strefy, przygotowanie obiektu, dobór metody i odbiór pracy. Poradnik ProSzop.'),('blog-vlm-czy-ekstrakcja.html','/blog/vlm-czy-ekstrakcja/','VLM czy ekstrakcja? Dobór metody czyszczenia | ProSzop','VLM, ekstrakcja i metody łączone: jak dobieramy czyszczenie do wykładziny, jej stanu i zaleceń producenta. Poradnik ProSzop.'),('blog-ozonowanie-alergeny.html','/blog/ozonowanie-zamglawianie-alergeny/','Ozonowanie, zamgławianie i alergeny – poradnik | ProSzop','Czym różnią się czyszczenie, zamgławianie i ozonowanie? Poznaj zakres działań przy zapachach i alergenach oraz ograniczenia tych metod.')]
 REDIRECTS=[
 ('/index.html','/','Stary adres projektu'),('/blog.html','/blog/','Stary adres projektu'),('/wykladziny-vlm.html','/pranie-wykladzin-warszawa/','Treść VLM przeniesiona do usługi'),('/premium.html','/pranie-wykladzin-warszawa/#premium','Premium w usłudze i na stronie głównej'),('/dezynfekcja-alergeny.html','/#ozonowanie','Krótka oferta na stronie głównej'),
@@ -276,6 +278,40 @@ def responsive_images(content,assets):
  content=content.replace('</head>','<link rel="preload" href="/assets/manrope-0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/manrope-4.woff2" as="font" type="font/woff2" crossorigin></head>',1)
  return content
 
+# Tagi spolecznosciowe (2026-12-09): og:site_name, wymiary i opis obrazu OG, twitter:card. Strony uslug i artykulow
+# uzywaja wlasnego zdjecia (pierwsze zdjecie tresci), pozostale zostaja przy domyslnym.
+OG_DEFAULT_PATHS=('/',)
+DEFAULT_OG_IMG_TAG='<img width="2048" height="1152" alt="Adam Zadruski podczas czyszczenia wykładziny w nowoczesnym biurze w centrum Warszawy">'
+def social_tags(content,path,body):
+ m=re.search(r'<meta property="og:image" content="([^"]+)">',content)
+ if not m:return content
+ url=m.group(1)
+ if path not in OG_DEFAULT_PATHS and path not in (HALLS.PATH,MEDIA.PATH):
+  im=re.search(r'<img [^>]*src="(/assets/(?!logo|adam)[^"]+)"[^>]*>',body)
+  if im:
+   url=BASE+im.group(1);content=content.replace(m.group(0),f'<meta property="og:image" content="{url}">')
+ tag=re.search(r'<img [^>]*src="'+re.escape(url[len(BASE):])+r'"[^>]*>',content) or re.search(r'<img [^>]*src="'+re.escape(url[len(BASE):])+r'"[^>]*>',body)
+ extra='<meta property="og:site_name" content="ProSzop"><meta name="twitter:card" content="summary_large_image">'
+ if not tag and url.endswith('-2048x1152.webp'):tag=re.match(r'.*',DEFAULT_OG_IMG_TAG)
+ if tag:
+  t=tag.group(0);wd=re.search(r' width="(\d+)"',t);ht=re.search(r' height="(\d+)"',t);al=re.search(r' alt="([^"]*)"',t)
+  if wd and ht:extra+=f'<meta property="og:image:width" content="{wd.group(1)}"><meta property="og:image:height" content="{ht.group(1)}">'
+  if al and al.group(1):extra+=f'<meta property="og:image:alt" content="{al.group(1)}">'
+ return content.replace('<meta property="og:locale"',extra+'<meta property="og:locale"',1)
+PAGE_SHA={}
+
+# lastmod: data ostatniej zmiany tresci strony. Zapamietujemy hash kazdej strony w handoff/lastmod.json i zmieniamy date tylko wtedy,
+# gdy hash sie zmienil (tylko przy buildzie produkcyjnym), wiec ponowny build bez zmian daje te same daty.
+def lastmod(path,production):
+ f=ROOT/'handoff/lastmod.json'
+ db=json.loads(f.read_text()) if f.exists() else {}
+ sha=PAGE_SHA.get(path,'')
+ cur=db.get(path)
+ if not cur or cur['sha']!=sha:
+  cur={'sha':sha,'date':datetime.date.today().isoformat()}
+  if production:db[path]=cur;f.write_text(json.dumps(db,indent=1,sort_keys=True,ensure_ascii=False)+'\n')
+ return '<lastmod>'+cur['date']+'</lastmod>'
+
 def build(out,production=False):
  out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
  asset_source = ROOT/'dist/assets'
@@ -312,7 +348,9 @@ def build(out,production=False):
    content=content.replace('</head>','<link rel="stylesheet" href="/media.css?v=20261207-pns-v1"></head>')
   if path==MEDIA.PATH:
    content=content.replace(BASE+'/assets/czyszczenie-wykladzin-biurowych-vlm-warszawa-centrum-proszop-2048x1152.webp',BASE+'/'+PHOTOS[MEDIA.HERO]['src'])
+  content=social_tags(content,path,body)
   content=responsive_images(content,out/'assets')
+  PAGE_SHA[path]=hashlib.sha256(content.encode()).hexdigest()
   target=out/'index.html' if path=='/' else (out/path.strip('/')/'index.html' if path.endswith('/') else out/path.lstrip('/'))
   target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)
   records.append({'path':path,'file':str(target.relative_to(out)),'title':title,'description':description,'kind':kind,'index':index})
@@ -343,7 +381,7 @@ def build(out,production=False):
  shutil.copyfile(SRC/'styles-media.css',out/'media.css')
  shutil.copyfile(SRC/'site-config.js',out/'site-config.js')
  entries=[r for r in records if r['index'] and r['path']!='/404.html']
- (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+BASE+r['path']+'</loc></url>\n' for r in entries)+'</urlset>\n')
+ (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+BASE+r['path']+'</loc>'+lastmod(r['path'],production)+'</url>\n' for r in entries)+'</urlset>\n')
  (out/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\n'+('Sitemap: '+BASE+'/sitemap.xml\n' if production else '# Podglad: noindex w meta HTML. Nie blokuj odczytu noindex.\n'))
  (ROOT/'handoff').mkdir(exist_ok=True)
  (ROOT/'handoff/page-manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
