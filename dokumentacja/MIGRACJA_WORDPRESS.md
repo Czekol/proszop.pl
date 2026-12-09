@@ -5,7 +5,7 @@ Hosting LH.pl: strona leży w `/public_html/proszop.pl/` (obok `sklep-proszop.pl
 
 > **STATUS (2026-12-09): indeksowanie włączone.** Blokada `X-Robots-Tag` została zdjęta (`BLOCK=[]` w `build.py`). Strony oferty mają `index, follow`,
 > `robots.txt` pozwala na wszystko i podaje sitemapę; `noindex` zostaje tylko na polityce prywatności, 404 i stronach-zapasówkach przekierowań.
-> **Przed wgraniem uzupełnij lub usuń widoczne `[DO UZUPEŁNIENIA]`**, bo po wdrożeniu zostaną zaindeksowane. Audyt wydajności i SEO: `AUDYT_WYDAJNOSC_SEO_2026-12-09.md`.
+> Oznaczenia `[DO UZUPEŁNIENIA]` na czterech stronach oferty są ukryte (od 2026-12-09), więc nie trafią do indeksu. Zostały tylko w polityce prywatności (noindex). Audyt wydajności i SEO: `AUDYT_WYDAJNOSC_SEO_2026-12-09.md`.
 > Chcąc znów zablokować indeksowanie na czas testów, wpisz w `build.py` listę linii nagłówka (opis przy `BLOCK`) i przebuduj.
 
 ## 1. Backup starego WordPressa (przed czymkolwiek)
@@ -43,7 +43,7 @@ Stary WordPress nie miał takich adresów, więc nie wymagają przekierowań (i 
 ## 3. Start indeksowania
 
 Indeksowanie jest już włączone w paczce (patrz status na górze). Po wdrożeniu:
-1. Uzupełnij widoczne `[DO UZUPEŁNIENIA]` (posadzki Piaseczno i Warszawa, tapicerka, wykładziny Piaseczno) albo usuń niepotrzebne bloki.
+1. Opcjonalnie dodaj opisy konkretnych realizacji na stronach oferty (posadzki Piaseczno i Warszawa, tapicerka, wykładziny Piaseczno). Puste oznaczenia są już ukryte.
    Lista: `MIEJSCA_DO_UZUPELNIENIA.csv`. Polityka prywatności ma osobne oznaczenia (strona jest noindex).
 2. Search Console: dodaj `https://proszop.pl/sitemap.xml`, usuń stare mapy witryny, poproś o zaindeksowanie strony głównej.
 3. Przez 2-4 tygodnie obserwuj w Search Console błędy 404 i spadki. Przekierowania zostaw na stałe (min. rok).

@@ -39,6 +39,9 @@ def links(s):
  s=re.sub(r'((?:src|href|data-image)=")assets/',r'\1/assets/',s)
  return s
 
+# Widoczne na stronach uslug oznaczenia [DO UZUPELNIENIA] (opisy lokalnych realizacji). Wylaczone 2026-12-09; ustaw True, gdy chcesz je przywrocic.
+SHOW_EDITOR_NOTES=False
+
 def image(file,loading='lazy',extra=''):
  p=PHOTOS[file]
  return f'<img src="/{p["src"]}" alt="{e(p["alt"])}" width="{p["width"]}" height="{p["height"]}" loading="{loading}" decoding="async" {extra}>'
@@ -87,7 +90,7 @@ def service_page(s):
  body+=f'<section class="section container"><div class="section-heading"><div><p class="eyebrow">KROK PO KROKU</p><h2>{e(s["method_title"])}</h2></div></div><ol class="work-steps">'+''.join(f'<li><span>{i:02}</span><div><h3>{e(t)}</h3><p>{e(p)}</p></div></li>' for i,(t,p) in enumerate(s['steps'],1))+'</ol></section>'
  if kind!='tapicerka':body+=premium_block()
  body+='<section class="section container service-gallery"><div class="section-heading"><div><p class="eyebrow">NASZA PRACA W PRAKTYCE</p><h2>Zobacz wybrane realizacje.</h2></div><a class="text-link" href="/o-nas/#realizacje">Cała galeria →</a></div><p class="service-gallery-note">Zdjęcia z portfolio ProSzop pokazują pracę zespołu i wybrane efekty. Nie przypisujemy im lokalizacji, której nie potwierdzono.</p><div class="gallery-grid">'+''.join(gallery_card(f) for f in s['gallery'])+'</div>'
- if city=='Piaseczno' or kind=='posadzki':body+=f'<p class="editor-note">[DO UZUPEŁNIENIA: opis konkretnej realizacji — {e(city)}, zakres prac, potwierdzona lokalizacja i zdjęcie.]</p>'
+ if SHOW_EDITOR_NOTES and (city=='Piaseczno' or kind=='posadzki'):body+=f'<p class="editor-note">[DO UZUPEŁNIENIA: opis konkretnej realizacji — {e(city)}, zakres prac, potwierdzona lokalizacja i zdjęcie.]</p>'
  body+='</section>'
  if kind=='posadzki':body+='<div class="container"><aside class="halls-service-link"><h2>Planujesz mycie garażu, hali lub magazynu?</h2><p>Poznaj osobny zakres dla dużych powierzchni: przygotowanie obiektu, organizacja ruchu i mycie etapami.</p><a class="text-link" href="/mycie-hal-garazy-magazynow/">Maszynowe mycie hal, garaży i magazynów</a></aside></div>'
  if kind=='tapicerka':body+='''<div class="container"><aside class="pns-service-link"><p class="eyebrow">PROSZOP W MEDIACH</p><h2>O tapicerce i materacach również w TVP2.</h2><p>Adam Zadruski występował w „Pytaniu na Śniadanie”, w materiałach o czyszczeniu kanap i materacy. Zobacz kadry z programu oraz zdjęcia ze studia.</p><a class="text-link" href="/proszop-w-pytaniu-na-sniadanie/">Zobacz ProSzop w PNŚ</a></aside></div>'''
