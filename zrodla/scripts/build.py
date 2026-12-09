@@ -13,7 +13,7 @@ HALLS=importlib.util.module_from_spec(HALLS_SPEC); HALLS_SPEC.loader.exec_module
 MEDIA_SPEC=importlib.util.spec_from_file_location('media',SRC/'data/media.py')
 MEDIA=importlib.util.module_from_spec(MEDIA_SPEC); MEDIA_SPEC.loader.exec_module(MEDIA)
 BASE='https://proszop.pl'
-VERSION='20261209-perf-v1'
+VERSION='20261209-perf-v2'
 PHOTOS={p['file']:p for p in json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']}
 NEW_PHOTOS=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
 PHOTOS.update({p['file']:p for p in NEW_PHOTOS})
