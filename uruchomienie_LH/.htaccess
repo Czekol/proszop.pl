@@ -65,10 +65,22 @@ RewriteRule ^comments/feed/?$ - [G,L]
 RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]
 RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]
 RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]
-# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.
-# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml application/rss+xml image/svg+xml font/ttf application/x-font-ttf
+</IfModule>
 <IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|ttf|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
   <FilesMatch "^(site-config\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.
+# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.

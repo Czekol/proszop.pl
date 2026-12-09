@@ -233,6 +233,15 @@ REDIRECTS+=[
 # Tymczasowa blokada indeksowania na czas poprawek. USUN caly blok przy starcie strony (dokumentacja/MIGRACJA_WORDPRESS.md).
 # Blokada indeksowania wylaczona (2026-12-09). Aby ja przywrocic na czas testow, wpisz tu liste linii z naglowkiem:
 # ['<IfModule mod_headers.c>','Header always set X-Robots-Tag "noindex, follow"','</IfModule>','']
+# Kompresja i cache przegladarki (dodane 2026-12-09). Kazdy blok w IfModule, wiec brak modulu na hostingu nie powoduje bledu 500.
+# Pliki nie maja hasha w nazwie, dlatego obrazy i fonty 30 dni, CSS/JS 1 dzien, HTML zawsze do sprawdzenia. site-config.js na koncu (nadpisuje reguly wyzej).
+PERF=['<IfModule mod_deflate.c>','  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml application/rss+xml image/svg+xml font/ttf application/x-font-ttf','</IfModule>',
+'<IfModule mod_headers.c>',
+'  <FilesMatch "\\.(html)$">','    Header set Cache-Control "no-cache"','  </FilesMatch>',
+'  <FilesMatch "\\.(css|js)$">','    Header set Cache-Control "public, max-age=86400, must-revalidate"','  </FilesMatch>',
+'  <FilesMatch "\\.(jpe?g|png|webp|avif|gif|svg|ico|ttf|woff2?)$">','    Header set Cache-Control "public, max-age=2592000"','  </FilesMatch>',
+'  <FilesMatch "^(site-config\\.js)$">','    Header set Cache-Control "no-cache"','  </FilesMatch>',
+'</IfModule>']
 BLOCK=[]
 # Techniczne adresy WordPressa. wp-content/uploads/ zostaje bez zmian (obrazki i PDF-y z zewnetrznych linkow).
 WP_TECH=['# --- Techniczne adresy starego WordPressa ---',r'RewriteRule ^index\.php$ / [R=301,L]','RewriteCond %{QUERY_STRING} (^|&)s=','RewriteRule ^$ /? [R=301,L]',r'RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]','RewriteRule ^feed/?$ /blog/ [R=301,L]','RewriteRule ^comments/feed/?$ - [G,L]','RewriteRule ^(wp-admin|wp-includes|wp-json)(/|$) - [G,L]',r'RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]','RewriteRule ^wp-content/(plugins|themes|cache|mu-plugins|upgrade)/ - [G,L]']
@@ -317,7 +326,8 @@ def build(out,production=False):
   pattern=re.escape(old.lstrip('/').rstrip('/'))+('/?' if old.endswith('/') else '')
   rules.append(f'RewriteRule ^{pattern}$ {new} [R=301,L,NE]')
  rules+=WP_TECH
- rules+=['# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.','# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.','<IfModule mod_headers.c>','  <FilesMatch "^(site-config\\.js)$">','    Header set Cache-Control "no-cache"','  </FilesMatch>','</IfModule>']
+ rules+=PERF
+ rules+=['# Unknown URLs must remain 404. Preserve old blog URLs unless specifically mapped.','# Configure HTTPS + preferred host in LH/domain settings after checking the certificate.',]
  (ROOT/'handoff/lh/.htaccess').write_text('\n'.join(rules)+'\n')
  print(json.dumps({'mode':'production' if production else 'preview','directory':str(out),'core_pages':12,'blog_pages':4,'html_content_pages':len(records),'redirects':len(REDIRECTS)},ensure_ascii=False))
 
