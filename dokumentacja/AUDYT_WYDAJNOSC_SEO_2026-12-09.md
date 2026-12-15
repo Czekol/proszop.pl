@@ -43,7 +43,7 @@ Wszystkie testowane strony: Best Practices 100, CLS ok. 0, brak błędów JS i b
 
 ## Dostępność (wpływa też na SEO i konwersję)
 - **Kontrast, naprawione 2026-12-09:** `--blue` zmieniony na #00729f (kontrast min. 4,87:1 na wszystkich jasnych tłach). `--blue-bright` zostaje, bo dotyczy tylko dużego nagłówka (próg 3:1). Lighthouse po zmianie: dostępność 100 na stronie głównej, `/pranie-tapicerki/` i `/cennik/`. Opis sprzed zmiany: `--blue` (#007eae) ma 4,57:1 na białym, ale 4,31:1 na jasnych tłach (#f4f9fb), poniżej 4,5:1. Dotyczy etykiet `.eyebrow`, i `--blue-bright` (#0097cc) 3,33:1. Lekkie przyciemnienie koloru naprawia to.
-- **Niezgodność nazwy:** `aria-label` na kartach bloga ("Czytaj: ...") i logo różni się od widocznego tekstu. Zalecane, żeby nazwa zaczynała się od widocznego tekstu.
+- **Naprawione 2026-12-10:** logo w nagłówku ma nazwę "ProSzop Ekspert w czyszczeniu — strona główna", a karty bloga "Czytaj poradnik: <tytuł>" (nazwa zaczyna się od widocznego tekstu, WCAG 2.5.3). Opis sprzed zmiany: **Niezgodność nazwy:** `aria-label` na kartach bloga ("Czytaj: ...") i logo różni się od widocznego tekstu. Zalecane, żeby nazwa zaczynała się od widocznego tekstu.
 
 ## Co zostało zrobione 2026-12-09
 - Wyłączona blokada indeksowania: `BLOCK=[]` w `zrodla/scripts/build.py`, przebudowany `.htaccess` (bez `X-Robots-Tag`). Strony oferty mają `index, follow`; polityka prywatności, 404 i strony-zapasówki przekierowań zostają `noindex`.
