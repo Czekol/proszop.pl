@@ -1,9 +1,9 @@
 {
   "source_commit": "f14c6c4006d4c64ac558618322f43eb26c3a4022",
-  "preview_home": "5bdb77dbf7696aabbc8ad64872e51fb63147d8119eb248d2d936641f6aebd942",
-  "production_home": "fa92c30a8d9e47a8ca1072f96c48c3ee3f01942fcdaa9c29f591aeb829f24a6f",
+  "preview_home": "081a30c6902b5e962911f2ec8cc5ac8d0e5cdf554a19e419cfb9e6d23be21b83",
+  "production_home": "ceda6bc40d5853ea60f7aa1bc044f6a204b094b49cf06c74cb43ffa77c689921",
   "shared_files": {
-    "styles.css": "b039a27d45320f1674f0fb651db1f7622e97adbf7fef25a0755a89fea6d5cc8b",
+    "styles.css": "ce96292172ebc50bb9d54c5110a7a72534cbaac1c21e6b0b1ff16657ac914aae",
     "app.js": "71b8043929c25ade17f7e432de15897336281b9b9ce0d85dc367195d7d7cf7ae",
     "site-config.js": "ca11c7725e7ba44927ac3dbc969ae6b9e2554ff797a4918a9b712536c9b6d6e1",
     "hale.css": "44665c8ed31582c471b6d4cd6227fb537aad8804831d082b0c0609d78e4c7789",
@@ -50,5 +50,6 @@
     "assets/hale-garaze-magazyny/automat-myjacy-posadzke-hala-cleanvac.webp": "2ba5c38e5d6c6d1a5c8e88e20233369c88c8afbcdcac41006d751ea264c686d7",
     "assets/hale-garaze-magazyny/zbieranie-brudnej-wody-z-posadzki.webp": "a1984964dc97a6c5c32d5eab23528beddffbc7ce04dd90845aa1f2aa3fd2dd53"
   },
-  "note_2026_12_09": "Zaktualizowano po optymalizacji obrazow i czcionek oraz po przyciemnieniu --blue (#007eae -> #00729f, kontrast WCAG AA). Tresc strony bez zmian. JSON-LD: adres jak w wizytowce Google i rozszerzony areaServed. Metatagi spolecznosciowe (og:site_name, wymiary obrazu, twitter:card) i rozszerzony areaServed. Styl .related-links (linkowanie wewnetrzne) i aktualizacja areaServed. aria-label logo i kart bloga zgodne z widocznym tekstem."
+  "note_2026_12_09": "Zaktualizowano po optymalizacji obrazow i czcionek oraz po przyciemnieniu --blue (#007eae -> #00729f, kontrast WCAG AA). Tresc strony bez zmian. JSON-LD: adres jak w wizytowce Google i rozszerzony areaServed. Metatagi spolecznosciowe (og:site_name, wymiary obrazu, twitter:card) i rozszerzony areaServed. Styl .related-links (linkowanie wewnetrzne) i aktualizacja areaServed. aria-label logo i kart bloga zgodne z widocznym tekstem.",
+  "note_2026_12_19": "Linki menu i kart do /pranie-tapicerki/ bez kotwic, separator miedzy sekcjami premium i o-nas, lightbox bez srcset."
 }

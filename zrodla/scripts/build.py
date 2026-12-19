@@ -13,7 +13,7 @@ HALLS=importlib.util.module_from_spec(HALLS_SPEC); HALLS_SPEC.loader.exec_module
 MEDIA_SPEC=importlib.util.spec_from_file_location('media',SRC/'data/media.py')
 MEDIA=importlib.util.module_from_spec(MEDIA_SPEC); MEDIA_SPEC.loader.exec_module(MEDIA)
 BASE='https://proszop.pl'
-VERSION='20261209-perf-v3'
+VERSION='20261219-v4'
 PHOTOS={p['file']:p for p in json.loads((ROOT/'photos-2026-11-30.json').read_text())['photos']}
 NEW_PHOTOS=json.loads((ROOT/'photos-2026-12-07.json').read_text())['photos']
 PHOTOS.update({p['file']:p for p in NEW_PHOTOS})
@@ -107,7 +107,7 @@ def homepage():
  h=h.replace('<div class="special-services">',partial('halls-teaser.html')+'<div class="special-services">',1)
  h=h.replace('<span>Mniej wilgoci.</span></h1>','<span>Mniej wilgoci.</span><span class="hero-area">Warszawa · Piaseczno</span></h1>')
  h=h.replace('<button class="text-button" data-service="tapicerka">Poznaj usługę <span aria-hidden="true">+</span></button>','<p class="service-city">PIASECZNO</p><a class="text-button" href="/pranie-tapicerki/">Poznaj usługę →</a>')
- h=h.replace('<button class="text-button" data-service="dywany">Poznaj usługę <span aria-hidden="true">+</span></button>','<p class="service-city">PIASECZNO · TAKŻE MATERACE</p><a class="text-button" href="/pranie-tapicerki/#dywany">Poznaj usługę →</a>')
+ h=h.replace('<button class="text-button" data-service="dywany">Poznaj usługę <span aria-hidden="true">+</span></button>','<p class="service-city">PIASECZNO · TAKŻE MATERACE</p><a class="text-button" href="/pranie-tapicerki/">Poznaj usługę →</a>')
  h=h.replace('<button class="text-button" data-service="posadzki">Poznaj usługę <span aria-hidden="true">+</span></button>','<div class="city-links"><a href="/doczyszczanie-posadzek-warszawa/">Warszawa →</a><a href="/doczyszczanie-posadzek-piaseczno/">Piaseczno →</a></div>')
  h=re.sub(r'<a class="text-button" href="wykladziny-vlm.html">Poznaj usługę.*?</a>','<div class="city-links"><a href="/pranie-wykladzin-warszawa/">Warszawa →</a><a href="/pranie-wykladzin-piaseczno/">Piaseczno →</a></div>',h,flags=re.S)
  h=h.replace('<section class="premium-teaser">','<section id="premium" class="premium-teaser">')
@@ -265,7 +265,8 @@ def responsive_images(content,assets):
   return cache[rel]
  def fix(m):
   before,src,after=m.group(1),m.group(2),m.group(3)
-  if 'srcset=' in before+after:return m.group(0)
+  # Podglad galerii (lightbox) zmienia tylko src w JS, wiec nie moze miec srcset (inaczej pokazuje ciagle to samo zdjecie).
+  if 'srcset=' in before+after or 'id="gallery-large"' in before+after:return m.group(0)
   v=variants(src)
   if not v:return m.group(0)
   w=re.search(r'width="(\d+)"',before+after)
